@@ -1,0 +1,101 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { AirLangLogo, GitHubIcon } from "@/components/brand";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+const links = [
+  { href: "#langage", label: "Langage" },
+  { href: "#philosophie", label: "Philosophie" },
+  { href: "#compilation", label: "Compilation" },
+  { href: "#faq", label: "FAQ" },
+];
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+        <a href="#top" aria-label="AirLang, retour en haut">
+          <AirLangLogo />
+        </a>
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-950"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <div className="hidden items-center gap-2 md:flex">
+          <a
+            href="https://github.com/RaJharit77/AirLang"
+            target="_blank"
+            rel="noreferrer"
+            className={cn(buttonVariants({ variant: "ghost", size: "sm" }), "h-9 rounded-full px-3")}
+          >
+            <GitHubIcon />
+            GitHub
+          </a>
+          <a
+            href="#installation"
+            className={cn(buttonVariants({ size: "sm" }), "h-9 rounded-full px-4")}
+          >
+            Installer
+            <ArrowUpRight />
+          </a>
+        </div>
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          className="size-10 md:hidden"
+          onClick={() => setOpen((value) => !value)}
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-expanded={open}
+        >
+          {open ? <X /> : <Menu />}
+        </Button>
+      </div>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-t border-slate-200/70 bg-white md:hidden"
+          >
+            <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4" aria-label="Navigation mobile">
+              {links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                >
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href="#installation"
+                onClick={() => setOpen(false)}
+                className={cn(buttonVariants({ size: "sm" }), "mt-2 h-10 rounded-full")}
+              >
+                Installer AirLang
+                <ArrowUpRight />
+              </a>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
