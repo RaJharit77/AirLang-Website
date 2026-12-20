@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 40" role="img" aria-labelledby="airlang-logo-title">
+  <title id="airlang-logo-title">AirLang</title>
+  <rect width="40" height="40" rx="12" fill="#2563EB"/>
+  <path d="M9.5 14.5h13a4 4 0 0 1 0 8H9.5M13 23.5h12a4 4 0 0 1 0 8H13M9.5 19.5h5" stroke="white" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="52" y="27" fill="#0F172A" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" letter-spacing="-0.5">AirLang</text>
+</svg>
