@@ -1,37 +1,5 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
-
-export function AirLangMark({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={cn("size-9 shrink-0", className)}
-      aria-hidden="true"
-    >
-      <rect width="40" height="40" rx="12" fill="#2563EB" />
-      <path
-        d="M9.5 14.5h13a4 4 0 0 1 0 8H9.5"
-        stroke="white"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M13 23.5h12a4 4 0 0 1 0 8H13"
-        stroke="white"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        opacity="0.72"
-      />
-      <path
-        d="M9.5 19.5h5"
-        stroke="white"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
 
 export function GitHubIcon({ className }: { className?: string }) {
   return (
@@ -49,11 +17,16 @@ export function GitHubIcon({ className }: { className?: string }) {
 
 export function AirLangLogo({ className }: { className?: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-2.5", className)}>
-      <AirLangMark />
-      <span className="text-lg font-semibold tracking-[-0.045em] text-slate-950">
-        AirLang
-      </span>
+    <span className={cn("inline-flex items-center", className)}>
+      <Image
+        src="/airlang-logo.svg"
+        alt="AirLang"
+        width={190}
+        height={40}
+        className="h-9 w-auto"
+        unoptimized
+        priority
+      />
     </span>
   );
 }

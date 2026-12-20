@@ -9,8 +9,8 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { href: "#langage", label: "Langage" },
-  { href: "#philosophie", label: "Philosophie" },
-  { href: "#compilation", label: "Compilation" },
+  { href: "#documentation", label: "Documentation" },
+  { href: "#prerequis", label: "Prérequis" },
   { href: "#faq", label: "FAQ" },
 ];
 
