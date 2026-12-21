@@ -15,6 +15,7 @@ import {
   Wind,
 } from "lucide-react";
 import { AirLangLogo, GitHubIcon } from "@/components/brand";
+import { AmbientBackground } from "@/components/ambient-background";
 import { DocsVersions } from "@/components/docs-versions";
 import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
@@ -283,8 +284,9 @@ export default function Home() {
           </div>
         </section>
         <section id="installation" className="scroll-mt-20 px-5 pb-20 sm:px-8 sm:pb-24">
-          <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl bg-slate-950 px-6 py-12 text-white sm:px-12 sm:py-16">
-            <div className="grid gap-10 lg:grid-cols-[1fr_0.85fr] lg:items-center">
+          <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-3xl bg-slate-950 px-6 py-12 text-white sm:px-12 sm:py-16">
+            <AmbientBackground forceDark />
+            <div className="relative grid gap-10 lg:grid-cols-[1fr_0.85fr] lg:items-center">
               <div>
                 <Badge variant="outline" className="border-slate-700 text-slate-300">
                   <FileCode className="size-3.5" />

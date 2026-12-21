@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { GitHubIcon } from "@/components/brand";
+import { AmbientBackground } from "@/components/ambient-background";
 import { CodePlayground } from "@/components/code-playground";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -17,15 +18,8 @@ export function Hero() {
   });
 
   return (
-    <section id="top" className="relative overflow-hidden border-b border-border dark:bg-slate-950">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 dark:opacity-30 bg-[radial-gradient(circle_at_top_left,rgba(186,230,253,0.65),transparent_42%),radial-gradient(circle_at_bottom_right,rgba(199,210,254,0.45),transparent_38%)]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 opacity-[0.35] dark:opacity-20 [background-image:linear-gradient(to_right,rgba(100,116,139,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(100,116,139,0.12)_1px,transparent_1px)] [background-size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent_90%)]"
-      />
+    <section id="top" className="relative isolate overflow-hidden border-b border-border dark:bg-slate-950">
+      <AmbientBackground />
       <div className="mx-auto grid max-w-7xl gap-14 px-5 py-20 sm:px-8 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-32">
         <div>
           <motion.div {...reveal(0)}>
