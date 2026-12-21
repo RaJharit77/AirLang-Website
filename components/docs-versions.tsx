@@ -101,8 +101,8 @@ export function DocsVersions() {
             className={cn(
               "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
               active.id === version.id
-                ? "border-slate-950 bg-slate-950 text-white"
-                : "border-slate-200 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-950",
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-card text-muted-foreground hover:border-slate-400 hover:text-foreground dark:hover:border-slate-600",
             )}
           >
             {version.label}
@@ -119,23 +119,23 @@ export function DocsVersions() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.2 }}
-          className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
+          className="mt-6 rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8"
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700">
+              <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300">
                 {active.status}
               </Badge>
-              <h3 className="mt-4 text-xl font-semibold tracking-[-0.03em] text-slate-950">
+              <h3 className="mt-4 text-xl font-semibold tracking-[-0.03em] text-foreground">
                 {active.title}
               </h3>
             </div>
             <span className="font-mono text-sm text-slate-400">v{active.label}</span>
           </div>
-          <p className="mt-4 text-sm leading-6 text-slate-600">{active.description}</p>
+          <p className="mt-4 text-sm leading-6 text-muted-foreground">{active.description}</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {active.highlights.map((highlight) => (
-              <li key={highlight} className="flex items-start gap-2 text-sm text-slate-600">
+              <li key={highlight} className="flex items-start gap-2 text-sm text-muted-foreground">
                 <Check className="mt-0.5 size-4 shrink-0 text-emerald-600" />
                 <span>{highlight}</span>
               </li>

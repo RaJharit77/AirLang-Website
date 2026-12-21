@@ -4,20 +4,47 @@
 
 # AirLang Website
 
-Site vitrine du langage [AirLang](https://github.com/RaJharit77/AirLang), construit avec Next.js, Tailwind CSS v4, Shadcn UI, GSAP et Framer Motion.
-
 > Simple comme respirer. Léger comme l’air.
 
-## Documentation par version
+Site vitrine officiel du langage [AirLang](https://github.com/RaJharit77/AirLang), construit avec Next.js, Tailwind CSS v4, Shadcn UI, GSAP et Framer Motion.
+
+[Site officiel sur Vercel](https://airlang-official-website.vercel.app) · [Dépôt AirLang](https://github.com/RaJharit77/AirLang) · [Guide du langage](https://github.com/RaJharit77/AirLang/blob/main/docs/guide/README.md)
+
+## À propos
+
+AirLang est un langage lisible, à typage progressif, qui se compile en C puis en binaire natif. Ce site présente le langage, ses outils, sa documentation et ses exemples.
+
+## Fonctionnalités du site
+
+- Thèmes clair, sombre et système avec persistance du choix grâce à `next-themes`.
+- Design responsive pour ordinateur, tablette et mobile.
+- Démonstrations de code AirLang interactives avec copie dans le presse-papiers.
+- Sélecteur de documentation pour les versions 2.1, 2.0, 1.0 et l’archive 0.1.
+- Animations au scroll avec GSAP ScrollTrigger et transitions avec Framer Motion.
+- Composants accessibles construits avec Shadcn UI et Base UI.
+- Navigation mobile, FAQ, prérequis et commandes CLI réunis sur une page.
+- CI GitHub Actions et déploiement Vercel après une CI réussie.
+
+## Stack technique
+
+| Couche | Technologies |
+| --- | --- |
+| Framework | Next.js 16, React 19, TypeScript |
+| Styles | Tailwind CSS v4, shadcn/ui, Base UI |
+| Icônes | Lucide React |
+| Animations | GSAP, ScrollTrigger, Framer Motion |
+| Thème | next-themes |
+| Gestion des paquets | pnpm 12.30.1 |
+| CI/CD | GitHub Actions, Vercel |
+
+## Documentation AirLang par version
 
 - **2.1 — actuelle** : [guide en 10 chapitres](https://github.com/RaJharit77/AirLang/blob/main/docs/guide/README.md), [spécification](https://github.com/RaJharit77/AirLang/blob/main/docs/spec.md) et [bibliothèque standard](https://github.com/RaJharit77/AirLang/tree/main/docs/stdlib).
 - **2.0** : [réécriture du compilateur en Rust et nouvelles commandes](https://github.com/RaJharit77/AirLang/blob/main/CHANGELOG.md).
 - **1.0** : [politique de syntaxe gelée et compatibilité 1.x](https://github.com/RaJharit77/AirLang/blob/main/docs/syntax-freeze.md).
 - **0.1 — archive** : [ancienne spécification](https://github.com/RaJharit77/AirLang/blob/main/docs/archive/spec_v0.1.md), conservée pour l’historique et les idées abandonnées.
 
-Le site propose aussi un sélecteur interactif pour consulter ces versions sans quitter la page.
-
-## Prérequis AirLang
+## Prérequis pour AirLang
 
 - Rust 2021+ et Cargo pour compiler la CLI `air`.
 - `gcc` ou `clang` pour générer et lier le binaire natif.
@@ -35,7 +62,7 @@ pnpm install
 pnpm dev
 ```
 
-Ouvrez [http://localhost:3000](http://localhost:3000).
+Le site publié est disponible sur [AirLang Official Website](https://airlang-official-website.vercel.app).
 
 ## Vérifications
 
@@ -50,3 +77,13 @@ pnpm build
 - `cd-vercel.yml` déploie sur Vercel après une CI réussie sur `main`.
 
 Pour activer le déploiement Vercel, ajoutez les secrets du dépôt `VERCEL_TOKEN`, `VERCEL_ORG_ID` et `VERCEL_PROJECT_ID` dans **Settings → Secrets and variables → Actions**. Le projet Vercel doit être lié au repository `RaJharit77/AirLang-Website`.
+
+## Contribution et communauté
+
+- [Code de conduite](./CODE_OF_CONDUCT.md)
+- [Politique de sécurité](./SECURITY.md)
+- [Signaler un problème](https://github.com/RaJharit77/AirLang-Website/issues)
+
+## Licence
+
+Ce site est publié sous [licence MIT](./LICENSE).
