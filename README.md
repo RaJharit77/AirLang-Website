@@ -21,6 +21,7 @@ AirLang est un langage lisible, à typage progressif, qui se compile en C puis e
 - Démonstrations de code AirLang interactives avec copie dans le presse-papiers.
 - Sélecteur de documentation pour les versions 2.1, 2.0, 1.0 et l’archive 0.1.
 - Animations au scroll avec GSAP ScrollTrigger et transitions avec Framer Motion.
+- Backgrounds adaptatifs avec grille 3D, halos et formes flottantes, désactivés en cas de `prefers-reduced-motion`.
 - Composants accessibles construits avec Shadcn UI et Base UI.
 - Navigation mobile, FAQ, prérequis et commandes CLI réunis sur une page.
 - CI GitHub Actions et déploiement Vercel après une CI réussie.
