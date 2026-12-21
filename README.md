@@ -28,7 +28,7 @@ Commandes essentielles : `air run`, `air check`, `air build`, `air emit-c`, `air
 
 ## Développement du site
 
-Prérequis : Node.js 22 et pnpm 12.26.0.
+Prérequis : Node.js 22 et pnpm 12.30.1.
 
 ```bash
 pnpm install
