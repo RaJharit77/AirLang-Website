@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-labelledby="airlang-icon-title">
   <title id="airlang-icon-title">AirLang</title>
-  <rect width="40" height="40" rx="12" fill="#F0FDFA"/>
-  <path d="M8 11h13a4 4 0 0 1 0 8H8" stroke="#0D9488" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <path d="M8 22h7" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M12 30h12a4 4 0 0 0 0-8h-4" stroke="#9F1239" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect width="40" height="40" rx="12" fill="#000000"/>
+  <path d="M8 11h13a4 4 0 0 1 0 8H8" stroke="#2DD4BF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M8 22h7" stroke="#3B82F6" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M12 30h12a4 4 0 0 0 0-8h-4" stroke="#E11D48" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </svg>
