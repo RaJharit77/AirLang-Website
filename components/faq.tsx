@@ -38,11 +38,11 @@ export function Faq() {
   return (
     <Accordion defaultValue={["question-0"]} className="w-full">
       {questions.map((item) => (
-        <AccordionItem key={item.value} value={item.value} className="border-slate-200">
-          <AccordionTrigger className="py-5 text-base text-slate-900 hover:no-underline">
+        <AccordionItem key={item.value} value={item.value} className="border-border">
+          <AccordionTrigger className="py-5 text-base text-foreground hover:no-underline">
             {item.question}
           </AccordionTrigger>
-          <AccordionContent className="max-w-3xl pb-5 leading-7 text-slate-600">
+          <AccordionContent className="max-w-3xl pb-5 leading-7 text-muted-foreground">
             {item.answer}
           </AccordionContent>
         </AccordionItem>

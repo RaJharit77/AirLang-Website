@@ -127,12 +127,12 @@ export default function Home() {
       <SiteHeader />
       <main className="flex-1">
         <Hero />
-        <section className="border-b border-slate-200/70 bg-white" aria-label="AirLang en bref">
+        <section className="border-b border-border/70 bg-card" aria-label="AirLang en bref">
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-5 py-8 sm:px-8 lg:grid-cols-4">
             {stats.map((stat) => (
-              <div key={stat.label} className="border-slate-200 px-4 py-5 first:pl-0 last:pr-0 odd:border-r lg:border-r lg:last:border-r-0">
-                <div className="text-2xl font-semibold tracking-[-0.04em] text-slate-950">{stat.value}</div>
-                <div className="mt-1 text-sm text-slate-500">{stat.label}</div>
+              <div key={stat.label} className="border-border px-4 py-5 first:pl-0 last:pr-0 odd:border-r lg:border-r lg:last:border-r-0">
+                <div className="text-2xl font-semibold tracking-[-0.04em] text-foreground">{stat.value}</div>
+                <div className="mt-1 text-sm text-muted-foreground">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -141,27 +141,27 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700">
+                <Badge variant="outline" className="border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300">
                   <Wind />
                   Le langage
                 </Badge>
-                <h2 className="mt-5 max-w-2xl text-3xl font-semibold tracking-[-0.045em] text-slate-950 sm:text-4xl">
+                <h2 className="mt-5 max-w-2xl text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">
                   Un langage complet, pas une usine à gaz.
                 </h2>
               </div>
-              <p className="max-w-md text-sm leading-6 text-slate-600">
+              <p className="max-w-md text-sm leading-6 text-muted-foreground">
                 Assez de structure pour grandir, assez de souplesse pour rester agréable au quotidien.
               </p>
             </div>
             <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {features.map((feature) => (
-                <Card key={feature.title} className="gap-0 bg-white/70 py-0 ring-slate-200 transition-shadow hover:shadow-lg hover:shadow-slate-200/60">
+                <Card key={feature.title} className="gap-0 bg-card/70 py-0 ring-slate-200 dark:ring-slate-700 transition-shadow hover:shadow-lg hover:shadow-slate-200/60">
                   <CardHeader className="gap-4 p-6">
                     <div className="flex size-10 items-center justify-center rounded-xl bg-slate-950 text-white">
                       <feature.icon className="size-5" />
                     </div>
                     <div className="space-y-2">
-                      <CardTitle className="text-lg text-slate-950">{feature.title}</CardTitle>
+                      <CardTitle className="text-lg text-foreground">{feature.title}</CardTitle>
                       <CardDescription className="leading-6">{feature.description}</CardDescription>
                     </div>
                   </CardHeader>
@@ -170,45 +170,45 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section id="documentation" className="scroll-mt-20 border-y border-slate-200/70 bg-white py-20 sm:py-24">
+        <section id="documentation" className="scroll-mt-20 border-y border-border/70 bg-card py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.75fr_1.25fr]">
             <div>
-              <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700">
+              <Badge variant="outline" className="border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300">
                 <BookOpen />
                 Documentation
               </Badge>
-              <h2 className="mt-5 text-3xl font-semibold tracking-[-0.045em] text-slate-950 sm:text-4xl">
+              <h2 className="mt-5 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">
                 Les versions, sans se perdre.
               </h2>
-              <p className="mt-4 max-w-md leading-7 text-slate-600">
+              <p className="mt-4 max-w-md leading-7 text-muted-foreground">
                 Consultez la documentation actuelle, les changements de la 2.0, la stabilité de la 1.x et les archives.
               </p>
-              <Badge variant="outline" className="mt-6 border-emerald-200 bg-emerald-50 text-emerald-700">
+              <Badge variant="outline" className="mt-6 border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
                 Nouveauté du site · sélecteur interactif
               </Badge>
             </div>
             <DocsVersions />
           </div>
         </section>
-        <section id="philosophie" className="scroll-mt-20 border-y border-slate-200/70 bg-sky-50/60 py-20 sm:py-24">
+        <section id="philosophie" className="scroll-mt-20 border-y border-border/70 bg-slate-100 dark:bg-slate-950 py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-2xl">
-              <Badge variant="outline" className="border-sky-200 bg-white text-sky-700">
+              <Badge variant="outline" className="border-sky-200 dark:border-sky-800 bg-card text-sky-700 dark:text-sky-300">
                 Philosophie
               </Badge>
-              <h2 className="mt-5 text-3xl font-semibold tracking-[-0.045em] text-slate-950 sm:text-4xl">
+              <h2 className="mt-5 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">
                 Trois règles pour rester out of your way.
               </h2>
-              <p className="mt-4 leading-7 text-slate-600">
+              <p className="mt-4 leading-7 text-muted-foreground">
                 AirLang privilégie la lisibilité et les garde-fous explicites, sans vous noyer dans la syntaxe.
               </p>
             </div>
             <div className="mt-12 grid gap-4 md:grid-cols-3">
               {principles.map((principle) => (
-                <div key={principle.number} className="rounded-2xl border border-sky-100 bg-white p-6 shadow-sm">
-                  <div className="font-mono text-xs font-medium text-sky-600">{principle.number}</div>
-                  <h3 className="mt-8 text-lg font-medium text-slate-950">{principle.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-slate-600">{principle.description}</p>
+                <div key={principle.number} className="rounded-2xl border border-sky-100 dark:border-sky-900 bg-card p-6 shadow-sm">
+                  <div className="font-mono text-xs font-medium text-sky-600 dark:text-sky-400">{principle.number}</div>
+                  <h3 className="mt-8 text-lg font-medium text-foreground">{principle.title}</h3>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">{principle.description}</p>
                 </div>
               ))}
             </div>
@@ -217,36 +217,36 @@ export default function Home() {
         <section id="prerequis" className="scroll-mt-20 py-20 sm:py-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <div className="max-w-2xl">
-              <Badge variant="outline" className="border-slate-200 bg-white text-slate-600">
+              <Badge variant="outline" className="border-border bg-card text-muted-foreground">
                 <Terminal />
                 Prérequis & CLI
               </Badge>
-              <h2 className="mt-5 text-3xl font-semibold tracking-[-0.045em] text-slate-950 sm:text-4xl">
+              <h2 className="mt-5 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">
                 Tout ce qu’il faut pour écrire en AirLang.
               </h2>
-              <p className="mt-4 leading-7 text-slate-600">
+              <p className="mt-4 leading-7 text-muted-foreground">
                 Les outils nécessaires, les formats de fichiers et les commandes du quotidien sont réunis ici.
               </p>
             </div>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {requirements.map((requirement) => (
-                <div key={requirement.title} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <requirement.icon className="size-5 text-sky-600" />
-                  <h3 className="mt-5 text-base font-medium text-slate-950">{requirement.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-slate-600">{requirement.description}</p>
+                <div key={requirement.title} className="rounded-2xl border border-border bg-card p-5 shadow-sm">
+                  <requirement.icon className="size-5 text-sky-600 dark:text-sky-400" />
+                  <h3 className="mt-5 text-base font-medium text-foreground">{requirement.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{requirement.description}</p>
                 </div>
               ))}
             </div>
-            <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="mt-6 rounded-2xl border border-border bg-card p-6 shadow-sm">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <h3 className="text-lg font-medium text-slate-950">La CLI air</h3>
+                <h3 className="text-lg font-medium text-foreground">La CLI air</h3>
                 <span className="font-mono text-xs text-slate-400">Commandes essentielles</span>
               </div>
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {commands.map((command) => (
-                  <div key={command.command} className="rounded-xl bg-slate-50 p-4">
-                    <code className="font-mono text-sm font-medium text-sky-700">{command.command}</code>
-                    <p className="mt-1 text-xs leading-5 text-slate-500">{command.description}</p>
+                  <div key={command.command} className="rounded-xl bg-slate-50 dark:bg-slate-900 p-4">
+                    <code className="font-mono text-sm font-medium text-sky-700 dark:text-sky-300">{command.command}</code>
+                    <p className="mt-1 text-xs leading-5 text-muted-foreground">{command.description}</p>
                   </div>
                 ))}
               </div>
@@ -257,27 +257,27 @@ export default function Home() {
         <section id="faq" className="scroll-mt-20 py-20 sm:py-24">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.75fr_1.25fr]">
             <div>
-              <Badge variant="outline" className="border-slate-200 bg-white text-slate-600">
+              <Badge variant="outline" className="border-border bg-card text-muted-foreground">
                 Questions fréquentes
               </Badge>
-              <h2 className="mt-5 text-3xl font-semibold tracking-[-0.045em] text-slate-950 sm:text-4xl">
+              <h2 className="mt-5 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">
                 Vous vous demandez peut-être.
               </h2>
-              <p className="mt-4 max-w-sm text-sm leading-6 text-slate-600">
+              <p className="mt-4 max-w-sm text-sm leading-6 text-muted-foreground">
                 Quelques réponses pour comprendre le projet avant d’écrire votre première ligne.
               </p>
               <a
                 href="https://github.com/RaJharit77/AirLang/blob/main/docs/guide/README.md"
                 target="_blank"
                 rel="noreferrer"
-                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-sky-700 hover:text-sky-900"
+                className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-sky-700 dark:text-sky-300 hover:text-sky-900 dark:hover:text-sky-200"
               >
                 <BookOpen className="size-4" />
                 Lire le guide pas à pas
                 <ArrowRight className="size-4" />
               </a>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white px-6 py-2 shadow-sm">
+            <div className="rounded-2xl border border-border bg-card px-6 py-2 shadow-sm">
               <Faq />
             </div>
           </div>
@@ -301,7 +301,7 @@ export default function Home() {
                     href="https://github.com/RaJharit77/AirLang"
                     target="_blank"
                     rel="noreferrer"
-                    className={cn(buttonVariants({ size: "lg" }), "h-11 rounded-full bg-white px-5 text-slate-950 hover:bg-slate-200")}
+                    className={cn(buttonVariants({ size: "lg" }), "h-11 rounded-full bg-white px-5 text-slate-950 hover:bg-slate-200 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200")}
                   >
                     <GitHubIcon />
                     Voir sur GitHub
@@ -318,7 +318,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="overflow-x-auto rounded-2xl border border-white/10 bg-black/20 p-5 font-mono text-xs leading-7 sm:text-sm">
-                <div className="mb-3 text-slate-500"># Installation</div>
+                <div className="mb-3 text-muted-foreground"># Installation</div>
                 <div><span className="text-sky-400">$</span> git clone https://github.com/RaJharit77/AirLang.git</div>
                 <div><span className="text-sky-400">$</span> cd AirLang/tools/air && cargo build --release</div>
                 <div><span className="text-sky-400">$</span> air run examples/hello.air</div>
@@ -331,20 +331,20 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="border-t border-slate-200/70 bg-white">
+      <footer className="border-t border-border/70 bg-card">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-4">
             <AirLangLogo />
-            <span className="hidden text-sm text-slate-500 sm:inline">Simple comme respirer. Léger comme l&apos;air.</span>
+            <span className="hidden text-sm text-muted-foreground sm:inline">Simple comme respirer. Léger comme l&apos;air.</span>
           </div>
-          <div className="flex flex-wrap items-center gap-5 text-sm text-slate-500">
-            <a href="https://github.com/RaJharit77/AirLang" target="_blank" rel="noreferrer" className="hover:text-slate-950">
+          <div className="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
+            <a href="https://github.com/RaJharit77/AirLang" target="_blank" rel="noreferrer" className="hover:text-foreground">
               GitHub
             </a>
-            <a href="https://github.com/RaJharit77/AirLang/blob/main/docs/spec.md" target="_blank" rel="noreferrer" className="hover:text-slate-950">
+            <a href="https://github.com/RaJharit77/AirLang/blob/main/docs/spec.md" target="_blank" rel="noreferrer" className="hover:text-foreground">
               Spécification
             </a>
-            <a href="#top" className="inline-flex items-center gap-1.5 hover:text-slate-950">
+            <a href="#top" className="inline-flex items-center gap-1.5 hover:text-foreground">
               <Layers className="size-4" />
               Haut de page
             </a>
