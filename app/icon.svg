@@ -2,7 +2,7 @@
   <title id="airlang-icon-title">AirLang</title>
   <rect width="48" height="48" rx="14" fill="#000000"/>
   <path d="M8 33 20 11a3 3 0 0 1 5 0l10 22" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-  <path d="M15 23h12" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M17 27v-8c0-2 2-3 4-3h2c3 0 4 2 4 5" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <path d="M14 29c5-3 11-3 16 0" stroke="#E11D48" stroke-width="3" stroke-linecap="round" fill="none"/>
   <text x="16.5" y="20" font-family="Arial, Helvetica, sans-serif" font-size="3.5" font-weight="600" letter-spacing="0.1" fill="#3B82F6" opacity="0.22" aria-hidden="true">irLang</text>
 </svg>
