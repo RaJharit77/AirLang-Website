@@ -1,7 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="airlang-logo-title">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 48" role="img" aria-labelledby="airlang-logo-title">
   <title id="airlang-logo-title">AirLang</title>
-  <rect width="48" height="48" rx="14" fill="#000000"/>
+  <rect width="140" height="48" rx="14" fill="#000000"/>
   <path d="M10 35 22 12a3 3 0 0 1 5 0l11 23" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
   <path d="M16 27h16" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
   <path d="M12 36h24" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/>
+  <text x="52" y="31" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.5">
+    <tspan fill="#2DD4BF">Air</tspan><tspan fill="#3B82F6">Lang</tspan>
+  </text>
 </svg>
