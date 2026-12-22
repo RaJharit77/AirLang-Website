@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/airlang-logo.svg" alt="Logo AirLang" width="192" height="96" />
+  <img src="public/airlang-logo.svg" alt="Logo AirLang" width="280" height="96" />
 </p>
 
 # AirLang Website
