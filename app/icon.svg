@@ -6,7 +6,7 @@
       <path d="M8 33 20 11a3 3 0 0 1 5 0l10 22" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     </g>
     <path d="M18 28v-8c0-2 2-3 4-3h2c3 0 4 2 4 5" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <path d="M10 33c7-3 17-3 24 0" stroke="#EF4444" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M10 32c7-3 17-3 24 0" stroke="#EF4444" stroke-width="3" stroke-linecap="round" fill="none"/>
     <text x="16.5" y="20" font-family="Arial, Helvetica, sans-serif" font-size="3.5" font-weight="600" letter-spacing="0.1" fill="#3B82F6" opacity="0.22" aria-hidden="true">irLang</text>
   </g>
 </svg>
