@@ -21,7 +21,7 @@ export function AirLangLogo({ className }: { className?: string }) {
       <Image
         src="/airlang-logo.svg"
         alt="AirLang"
-        width={96}
+        width={140}
         height={48}
         className="h-9 w-auto"
         unoptimized
