@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -333,7 +334,9 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <SiteFooter />
+      <Suspense fallback={<footer className="border-t border-border/70 bg-card" />}>
+        <SiteFooter />
+      </Suspense>
     </>
   );
 }
