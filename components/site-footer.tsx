@@ -8,16 +8,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { AirLangLogo, GitHubIcon } from "@/components/brand";
+import { getWebsiteRelease } from "@/lib/github-release";
 
 type FooterLink = {
   href: string;
   label: string;
   external?: boolean;
-};
-
-const websiteRelease = {
-  version: "v1.0.0",
-  url: "https://github.com/RaJharit77/AirLang-Website/releases/tag/v1.0.0",
 };
 
 const footerGroups: { title: string; icon: LucideIcon; links: FooterLink[] }[] = [
@@ -58,7 +54,9 @@ const footerGroups: { title: string; icon: LucideIcon; links: FooterLink[] }[] =
   },
 ];
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const websiteRelease = await getWebsiteRelease();
+
   return (
     <footer className="relative overflow-hidden border-t border-border/70 bg-card">
       <div
