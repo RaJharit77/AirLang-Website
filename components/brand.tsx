@@ -19,13 +19,22 @@ export function AirLangLogo({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center", className)}>
       <Image
+        src="/airlang-logo-light.svg"
+        alt="AirLang"
+        width={150}
+        height={150}
+        className="size-[150px] dark:hidden"
+        unoptimized
+        loading="lazy"
+      />
+      <Image
         src="/airlang-logo.svg"
         alt="AirLang"
         width={48}
         height={48}
-        className="size-9"
+        className="size-9 hidden dark:block"
         unoptimized
-        priority
+        loading="lazy"
       />
     </span>
   );
