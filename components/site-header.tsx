@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { AirLangLogo, GitHubIcon } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -17,22 +17,30 @@ const links = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+    <motion.header
+      initial={reduceMotion ? false : { opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.45, ease: "easeOut" as const }}
+      className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl"
+    >
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
         <a href="#top" aria-label="AirLang, retour en haut">
           <AirLangLogo className="size-9" />
         </a>
         <nav className="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
           {links.map((link) => (
-            <a
+            <motion.a
               key={link.href}
               href={link.href}
+              whileHover={reduceMotion ? undefined : { y: -2 }}
+              transition={{ duration: 0.2 }}
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {link.label}
-            </a>
+            </motion.a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
@@ -100,6 +108,6 @@ export function SiteHeader() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

@@ -6,7 +6,6 @@ import {
   Cpu,
   FileCode,
   GitBranch,
-  Layers,
   Package,
   Shield,
   Terminal,
@@ -14,12 +13,13 @@ import {
   Type,
   Wind,
 } from "lucide-react";
-import { AirLangLogo, GitHubIcon } from "@/components/brand";
+import { GitHubIcon } from "@/components/brand";
 import { AmbientBackground } from "@/components/ambient-background";
 import { DocsVersions } from "@/components/docs-versions";
 import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
 import { ScrollPipeline } from "@/components/scroll-pipeline";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -333,26 +333,7 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <footer className="border-t border-border/70 bg-card">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-8 sm:px-8 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-center gap-4">
-            <AirLangLogo />
-            <span className="hidden text-sm text-muted-foreground sm:inline">Simple comme respirer. Léger comme l&apos;air.</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
-            <a href="https://github.com/RaJharit77/AirLang" target="_blank" rel="noreferrer" className="hover:text-foreground">
-              GitHub
-            </a>
-            <a href="https://github.com/RaJharit77/AirLang/blob/main/docs/spec.md" target="_blank" rel="noreferrer" className="hover:text-foreground">
-              Spécification
-            </a>
-            <a href="#top" className="inline-flex items-center gap-1.5 hover:text-foreground">
-              <Layers className="size-4" />
-              Haut de page
-            </a>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
