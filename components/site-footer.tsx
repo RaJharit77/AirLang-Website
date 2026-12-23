@@ -15,6 +15,11 @@ type FooterLink = {
   external?: boolean;
 };
 
+const websiteRelease = {
+  version: "v1.0.0",
+  url: "https://github.com/RaJharit77/AirLang-Website/releases/tag/v1.0.0",
+};
+
 const footerGroups: { title: string; icon: LucideIcon; links: FooterLink[] }[] = [
   {
     title: "Langage",
@@ -74,9 +79,21 @@ export function SiteFooter() {
             <p className="max-w-sm text-sm leading-6 text-muted-foreground">
               Simple comme respirer. Léger comme l’air.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-xs text-muted-foreground">
-              <span className="size-2 rounded-full bg-emerald-500" />
-              Open source · AirLang 2.1
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-xs text-muted-foreground">
+                <span className="size-2 rounded-full bg-emerald-500" />
+                Open source · AirLang 2.1
+              </div>
+              <a
+                href={websiteRelease.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-background/60 px-3 py-1 text-xs text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <GitBranch className="size-3.5" />
+                Site {websiteRelease.version}
+                <ArrowUpRight className="size-3.5" />
+              </a>
             </div>
           </div>
           <nav aria-label="Navigation du footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
