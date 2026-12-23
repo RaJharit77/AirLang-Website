@@ -22,7 +22,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
         <a href="#top" aria-label="AirLang, retour en haut">
-          <AirLangLogo />
+          <AirLangLogo className="size-9" />
         </a>
         <nav className="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
           {links.map((link) => (
