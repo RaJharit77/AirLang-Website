@@ -5,9 +5,9 @@
     <g transform="translate(21.5 21.5) scale(1.12) translate(-21.5 -21.5)">
       <path d="M8 33 20 11a3 3 0 0 1 5 0l10 22" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     </g>
-    <path d="M18 29v-8c0-2 2-3 4-3h2c3 0 4 2 4 5" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-    <circle cx="20.5" cy="18.5" r="1.2" fill="#000000"/>
-    <circle cx="19.25" cy="18.75" r="1.5" fill="#3B82F6"/>
+    <path d="M16 29v-8" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M22 29v-8c0-2 1.5-3 3-3h1c2.5 0 3.5 2 3.5 5" stroke="#3B82F6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <circle cx="16" cy="18" r="1.5" fill="#3B82F6"/>
     <path d="M10 34c7-3 17-3 24 0" stroke="#EF4444" stroke-width="3" stroke-linecap="round" fill="none"/>
   </g>
 </svg>
