@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -20,8 +19,7 @@ import { DocsVersions } from "@/components/docs-versions";
 import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
 import { ScrollPipeline } from "@/components/scroll-pipeline";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { SitePage } from "@/components/site-page";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -125,9 +123,7 @@ const commands = [
 
 export default function Home() {
   return (
-    <>
-      <SiteHeader />
-      <main className="flex-1">
+    <SitePage>
         <Hero />
         <section className="border-b border-border/70 bg-card" aria-label="AirLang en bref">
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-5 py-8 sm:px-8 lg:grid-cols-4">
@@ -333,10 +329,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-      </main>
-      <Suspense fallback={<footer className="border-t border-border/70 bg-card" />}>
-        <SiteFooter />
-      </Suspense>
-    </>
+    </SitePage>
   );
 }

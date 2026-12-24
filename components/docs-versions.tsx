@@ -1,95 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { languageVersions } from "@/lib/language-versions";
 import { cn } from "@/lib/utils";
 
-const repository = "https://github.com/RaJharit77/AirLang";
-
-const versions = [
-  {
-    id: "2.1",
-    label: "2.1",
-    status: "Version actuelle",
-    title: "Guide et documentation de référence",
-    description:
-      "La documentation 2.1 ne change pas la syntaxe : elle ajoute un guide complet en dix chapitres, vérifié avec le compilateur.",
-    highlights: [
-      "Guide pas à pas en dix chapitres",
-      "Spécification et bibliothèque standard",
-      "Aucun changement de langage",
-    ],
-    links: [
-      { label: "Guide actuel", href: `${repository}/blob/main/docs/guide/README.md` },
-      { label: "Spécification", href: `${repository}/blob/main/docs/spec.md` },
-      { label: "Bibliothèque standard", href: `${repository}/tree/main/docs/stdlib` },
-    ],
-  },
-  {
-    id: "2.0",
-    label: "2.0",
-    status: "Compilateur Rust",
-    title: "La réécriture du compilateur",
-    description:
-      "La CLI air passe à Rust, avec les mêmes programmes valides et la même sémantique que la 1.x.",
-    highlights: [
-      "air emit-c pour afficher le C généré",
-      "air test et air version",
-      "Compatibilité 1.x conservée",
-    ],
-    links: [
-      { label: "Changelog 2.0", href: `${repository}/blob/main/CHANGELOG.md` },
-      { label: "Syntaxe gelée", href: `${repository}/blob/main/docs/syntax-freeze.md` },
-    ],
-  },
-  {
-    id: "1.0",
-    label: "1.0",
-    status: "Syntaxe gelée",
-    title: "La stabilité de la 1.x",
-    description:
-      "La syntaxe 1.0 est gelée : les corrections ultérieures préservent les programmes valides et les messages d’erreur restent lisibles.",
-    highlights: [
-      "Extension VS Code pour les fichiers .air",
-      "Tests de non-régression et fuzzing",
-      "Politique de compatibilité 1.x",
-    ],
-    links: [
-      { label: "Politique de compatibilité", href: `${repository}/blob/main/docs/syntax-freeze.md` },
-      { label: "Changelog 1.0", href: `${repository}/blob/main/CHANGELOG.md` },
-    ],
-  },
-  {
-    id: "0.1",
-    label: "0.1",
-    status: "Archive",
-    title: "L’ancienne spécification",
-    description:
-      "Archive historique à consulter pour comprendre les idées initiales, pas comme référence pour écrire du code actuel.",
-    highlights: [
-      "Spécification historique",
-      "Idées abandonnées signalées",
-      "À ne pas utiliser comme référence actuelle",
-    ],
-    links: [
-      { label: "Archive v0.1", href: `${repository}/blob/main/docs/archive/spec_v0.1.md` },
-      { label: "Archive du modèle", href: `${repository}/blob/main/docs/archive/spec_model.md` },
-    ],
-  },
-] as const;
-
 export function DocsVersions() {
-  const [activeId, setActiveId] = useState<(typeof versions)[number]["id"]>("2.1");
-  const active = versions.find((version) => version.id === activeId) ?? versions[0];
+  const [activeId, setActiveId] = useState(languageVersions[0].id);
+  const active = languageVersions.find((version) => version.id === activeId) ?? languageVersions[0];
   const panelId = `docs-panel-${active.id}`;
 
   return (
     <div>
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Versions de la documentation">
-        {versions.map((version) => (
+        {languageVersions.map((version) => (
           <button
             key={version.id}
             id={`docs-tab-${version.id}`}
@@ -142,19 +70,38 @@ export function DocsVersions() {
             ))}
           </ul>
           <div className="mt-7 flex flex-wrap gap-2">
-            {active.links.map((link) => (
+            <Link
+              href={`/versions/${active.id}`}
+              className={cn(buttonVariants({ variant: "default", size: "sm" }), "h-9 rounded-full")}
+            >
+              Voir la version
+              <ArrowUpRight />
+            </Link>
+            {active.releaseUrl && (
               <a
-                key={link.label}
-                href={link.href}
+                href={active.releaseUrl}
                 target="_blank"
                 rel="noreferrer"
                 className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-9 rounded-full")}
               >
-                {link.label}
+                Release GitHub
                 <ArrowUpRight />
               </a>
-            ))}
+            )}
+            <a
+              href={active.tagUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-9 rounded-full")}
+            >
+              Code source
+              <ArrowUpRight />
+            </a>
           </div>
+          <Link href="/versions" className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-sky-700 hover:text-sky-900 dark:text-sky-300 dark:hover:text-sky-200">
+            Toutes les versions
+            <ArrowUpRight className="size-4" />
+          </Link>
         </motion.div>
       </AnimatePresence>
     </div>
