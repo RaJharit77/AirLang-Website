@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { AirLangLogo, GitHubIcon } from "@/components/brand";
@@ -11,6 +12,8 @@ import { cn } from "@/lib/utils";
 const links = [
   { href: "#langage", label: "Langage" },
   { href: "#documentation", label: "Documentation" },
+  { href: "/versions", label: "Versions" },
+  { href: "/guide", label: "Guide" },
   { href: "#prerequis", label: "Prérequis" },
   { href: "#faq", label: "FAQ" },
 ];
@@ -30,7 +33,7 @@ export function SiteHeader() {
         <a href="#top" aria-label="AirLang, retour en haut">
           <AirLangLogo className="size-9" />
         </a>
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-5 md:flex" aria-label="Navigation principale">
           {links.map((link) => (
             <motion.a
               key={link.href}
@@ -87,14 +90,14 @@ export function SiteHeader() {
           >
             <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4" aria-label="Navigation mobile">
               {links.map((link) => (
-                <a
+                <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className="rounded-lg px-3 py-2.5 text-sm font-medium text-foreground hover:bg-muted"
                 >
                   {link.label}
-                </a>
+                </Link>
               ))}
               <a
                 href="#installation"

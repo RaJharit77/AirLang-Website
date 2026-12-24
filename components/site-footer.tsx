@@ -21,7 +21,8 @@ const footerGroups: { title: string; icon: LucideIcon; links: FooterLink[] }[] =
     title: "Langage",
     icon: Wind,
     links: [
-      { href: "#langage", label: "Le langage" },
+      { href: "/versions", label: "Versions" },
+      { href: "/guide", label: "Guide pas à pas" },
       { href: "#philosophie", label: "Philosophie" },
       { href: "#prerequis", label: "Prérequis" },
     ],
@@ -49,6 +50,7 @@ const footerGroups: { title: string; icon: LucideIcon; links: FooterLink[] }[] =
     links: [
       { href: "https://github.com/RaJharit77/AirLang", label: "GitHub", external: true },
       { href: "https://airlang-official-website.vercel.app", label: "Site Vercel", external: true },
+      { href: "https://github.com/RaJharit77/AirLang-Website/blob/main/CHANGELOG.md", label: "Changelog du site", external: true },
       { href: "#installation", label: "Installer" },
     ],
   },
