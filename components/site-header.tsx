@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 const links = [
   { href: "#langage", label: "Langage" },
-  { href: "#documentation", label: "Documentation" },
+  { href: "/installation", label: "Installation" },
   { href: "/versions", label: "Versions" },
   { href: "/guide", label: "Guide" },
   { href: "#prerequis", label: "Prérequis" },
@@ -30,9 +30,9 @@ export function SiteHeader() {
       className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl"
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" aria-label="AirLang, retour en haut">
+        <Link href="/" aria-label="AirLang, retour à l’accueil">
           <AirLangLogo className="size-9" />
-        </a>
+        </Link>
         <nav className="hidden items-center gap-5 md:flex" aria-label="Navigation principale">
           {links.map((link) => (
             <motion.a
@@ -58,13 +58,13 @@ export function SiteHeader() {
               <GitHubIcon />
               GitHub
             </a>
-            <a
-              href="#installation"
+            <Link
+              href="/installation"
               className={cn(buttonVariants({ size: "sm" }), "h-9 rounded-full px-4")}
             >
               Installer
               <ArrowUpRight />
-            </a>
+            </Link>
           </div>
           <Button
             type="button"
@@ -99,14 +99,14 @@ export function SiteHeader() {
                   {link.label}
                 </Link>
               ))}
-              <a
-                href="#installation"
+              <Link
+                href="/installation"
                 onClick={() => setOpen(false)}
                 className={cn(buttonVariants({ size: "sm" }), "mt-2 h-10 rounded-full")}
               >
                 Installer AirLang
                 <ArrowUpRight />
-              </a>
+              </Link>
             </nav>
           </motion.div>
         )}

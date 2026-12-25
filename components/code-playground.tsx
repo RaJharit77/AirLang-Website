@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { languageVersions } from "@/lib/language-versions";
 
 const examples = [
   {
@@ -141,7 +142,7 @@ export function CodePlayground() {
       <div className="flex items-center justify-between border-t border-white/10 px-5 py-3 font-mono text-[11px] text-slate-500">
         <span className="inline-flex items-center gap-2">
           <Terminal className="size-3.5" />
-          AirLang 2.1
+          AirLang {languageVersions[0].label}
         </span>
         <span>.air → C → natif</span>
       </div>

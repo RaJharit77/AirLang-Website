@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { AirLangLogo, GitHubIcon } from "@/components/brand";
 import { getWebsiteRelease } from "@/lib/github-release";
+import { languageVersions } from "@/lib/language-versions";
 
 type FooterLink = {
   href: string;
@@ -23,6 +24,7 @@ const footerGroups: { title: string; icon: LucideIcon; links: FooterLink[] }[] =
     links: [
       { href: "/versions", label: "Versions" },
       { href: "/guide", label: "Guide pas à pas" },
+      { href: "/installation", label: "Installation" },
       { href: "#philosophie", label: "Philosophie" },
       { href: "#prerequis", label: "Prérequis" },
     ],
@@ -82,7 +84,7 @@ export async function SiteFooter() {
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-xs text-muted-foreground">
                 <span className="size-2 rounded-full bg-emerald-500" />
-                Open source · AirLang 2.1
+                Open source · AirLang {languageVersions[0].label}
               </div>
               <a
                 href={websiteRelease.url}

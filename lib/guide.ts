@@ -24,11 +24,9 @@ export const guideChapters: GuideChapter[] = [
     sourceUrl: `${repository}/blob/main/docs/guide/01-demarrer.md`,
     steps: [
       {
-        title: "Installer le compilateur",
-        description: "Les prérequis sont Rust et gcc ou clang. Compilez ensuite la CLI et ajoutez-la au PATH.",
-        code: `git clone https://github.com/RaJharit77/AirLang.git && cd AirLang
-cd tools/air && cargo build --release && cd ../..
-export PATH="$PWD/tools/air/target/release:$PATH"
+        title: "Installer AirLang",
+        description: "Cargo installe le binaire autonome. Les scripts Linux/macOS et Windows sont détaillés sur la page Installation.",
+        code: `cargo install --git https://github.com/RaJharit77/AirLang air
 air version`,
       },
       {
