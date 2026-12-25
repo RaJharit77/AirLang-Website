@@ -25,6 +25,19 @@ export default function GuidePage() {
             Dix chapitres courts pour découvrir le langage, avec des exemples et les liens vers la documentation source.
           </p>
         </div>
+        <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-border bg-gradient-to-r from-sky-50 to-indigo-50 p-6 dark:from-sky-950/40 dark:to-indigo-950/40 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-lg font-semibold tracking-[-0.03em] text-foreground">Commencez par l’installation</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Cargo, scripts Linux/macOS/Windows ou compilation depuis les sources.</p>
+          </div>
+          <Link
+            href="/installation"
+            className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white"
+          >
+            Installer AirLang
+            <ArrowUpRight className="size-4" />
+          </Link>
+        </div>
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {guideChapters.map((chapter) => (
             <Link

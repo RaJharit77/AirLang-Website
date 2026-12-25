@@ -1,13 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { GitHubIcon } from "@/components/brand";
+import { ArrowRight, BookOpen, Sparkles } from "lucide-react";
 import { AmbientBackground } from "@/components/ambient-background";
 import { CodePlayground } from "@/components/code-playground";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { languageVersions } from "@/lib/language-versions";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
@@ -25,7 +26,7 @@ export function Hero() {
           <motion.div {...reveal(0)}>
             <Badge variant="outline" className="h-7 rounded-full border-sky-200 bg-card/70 px-3 text-sky-700 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300">
               <Sparkles />
-              AirLang 2.1.0 · stable
+              AirLang {languageVersions[0].label} · stable
             </Badge>
           </motion.div>
           <motion.h1
@@ -34,32 +35,32 @@ export function Hero() {
           >
             Simple comme respirer.
             <br />
-            <span className="text-sky-600 dark:text-sky-400">Léger comme l&apos;air.</span>
+            <span className="bg-gradient-to-r from-sky-600 via-indigo-500 to-sky-400 bg-clip-text text-transparent dark:from-sky-400 dark:via-indigo-300 dark:to-sky-200">
+              Léger comme l&apos;air.
+            </span>
           </motion.h1>
           <motion.p {...reveal(0.16)} className="mt-7 max-w-xl text-lg leading-8 text-muted-foreground">
             AirLang est un langage lisible, à typage progressif, qui se compile en C puis en binaire natif.
-            Moins de friction, plus de clarté.
+            Découvrez le guide pas à pas et installez-le en une commande.
           </motion.p>
           <motion.div {...reveal(0.24)} className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#installation"
+            <Link
+              href="/installation"
               className={cn(buttonVariants({ size: "lg" }), "h-12 rounded-full px-6 text-base")}
             >
               Installer AirLang
               <ArrowRight />
-            </a>
-            <a
-              href="https://github.com/RaJharit77/AirLang"
-              target="_blank"
-              rel="noreferrer"
+            </Link>
+            <Link
+              href="/guide"
               className={cn(
                 buttonVariants({ variant: "outline", size: "lg" }),
                 "h-12 rounded-full border-border bg-card/70 px-6 text-base hover:bg-card",
               )}
             >
-              <GitHubIcon />
-              Voir le projet
-            </a>
+              <BookOpen />
+              Lire le guide
+            </Link>
           </motion.div>
           <motion.div {...reveal(0.32)} className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2">

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {
   ArrowRight,
   BookOpen,
@@ -13,7 +14,6 @@ import {
   Type,
   Wind,
 } from "lucide-react";
-import { GitHubIcon } from "@/components/brand";
 import { AmbientBackground } from "@/components/ambient-background";
 import { DocsVersions } from "@/components/docs-versions";
 import { Faq } from "@/components/faq";
@@ -29,9 +29,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+import { languageVersions } from "@/lib/language-versions";
 
 const stats = [
-  { value: "2.1.0", label: "version stable" },
+  { value: languageVersions[0].label, label: "version stable" },
   { value: ".air", label: "fichiers sources" },
   { value: "C → natif", label: "chaîne de compilation" },
   { value: "100 %", label: "open source" },
@@ -287,39 +288,35 @@ export default function Home() {
               <div>
                 <Badge variant="outline" className="border-slate-700 text-slate-300">
                   <FileCode className="size-3.5" />
-                  Prêt à commencer ?
+                  Installation simplifiée
                 </Badge>
                 <h2 className="mt-5 max-w-xl text-3xl font-semibold tracking-[-0.045em] sm:text-4xl">
-                  Votre premier programme AirLang est tout proche.
+                  Installez AirLang en une commande.
                 </h2>
                 <p className="mt-4 max-w-lg leading-7 text-slate-400">
-                  Clonez le projet, compilez le compilateur Rust et lancez votre premier fichier .air.
+                  Cargo, script Linux/macOS ou PowerShell : choisissez la méthode adaptée, puis suivez le guide pas à pas.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <a
-                    href="https://github.com/RaJharit77/AirLang"
-                    target="_blank"
-                    rel="noreferrer"
+                  <Link
+                    href="/installation"
                     className={cn(buttonVariants({ size: "lg" }), "h-11 rounded-full bg-white px-5 text-slate-950 hover:bg-slate-200 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200")}
                   >
-                    <GitHubIcon />
-                    Voir sur GitHub
-                  </a>
-                  <a
-                    href="https://github.com/RaJharit77/AirLang/blob/main/docs/guide/README.md"
-                    target="_blank"
-                    rel="noreferrer"
+                    Voir les méthodes
+                    <ArrowRight />
+                  </Link>
+                  <Link
+                    href="/guide/demarrer"
                     className={cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 rounded-full border-slate-700 bg-transparent px-5 text-white hover:bg-white/10 hover:text-white")}
                   >
-                    Documentation
-                    <ArrowRight />
-                  </a>
+                    <BookOpen />
+                    Commencer le guide
+                  </Link>
                 </div>
               </div>
               <div className="overflow-x-auto rounded-2xl border border-white/10 bg-black/20 p-5 font-mono text-xs leading-7 sm:text-sm">
-                <div className="mb-3 text-muted-foreground"># Installation</div>
-                <div><span className="text-sky-400">$</span> git clone https://github.com/RaJharit77/AirLang.git</div>
-                <div><span className="text-sky-400">$</span> cd AirLang/tools/air && cargo build --release</div>
+                <div className="mb-3 text-muted-foreground"># Installation rapide</div>
+                <div><span className="text-sky-400">$</span> cargo install --git https://github.com/RaJharit77/AirLang air</div>
+                <div><span className="text-sky-400">$</span> curl -fsSL https://raw.githubusercontent.com/RaJharit77/AirLang/main/install.sh | sh</div>
                 <div><span className="text-sky-400">$</span> air run examples/hello.air</div>
                 <div className="mt-3 flex items-center gap-2 text-emerald-400">
                   <Check className="size-4" />
