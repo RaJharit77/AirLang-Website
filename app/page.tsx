@@ -38,6 +38,30 @@ const stats = [
   { value: "100 %", label: "open source" },
 ];
 
+const quickStart = [
+  {
+    icon: Terminal,
+    title: "Installez AirLang",
+    description: "Cargo, scripts ou sources : choisissez votre méthode d’installation.",
+    href: "/installation",
+    label: "Voir l’installation",
+  },
+  {
+    icon: BookOpen,
+    title: "Suivez le guide",
+    description: "Apprenez la syntaxe pas à pas avec des exemples et des explications claires.",
+    href: "/guide/demarrer",
+    label: "Commencer le guide",
+  },
+  {
+    icon: GitBranch,
+    title: "Explorez les versions",
+    description: "Consultez toutes les releases et tous les tags du langage AirLang.",
+    href: "/versions",
+    label: "Voir les versions",
+  },
+];
+
 const features = [
   {
     icon: Type,
@@ -126,6 +150,49 @@ export default function Home() {
   return (
     <SitePage>
         <Hero />
+        <section className="border-b border-border/70 bg-card/60" aria-label="Parcours de démarrage">
+          <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300">
+                  Parcours de démarrage
+                </Badge>
+                <h2 className="mt-4 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">
+                  De l’installation à votre premier programme.
+                </h2>
+              </div>
+              <Link href="/guide" className="inline-flex items-center gap-2 text-sm font-medium text-sky-700 hover:text-sky-900 dark:text-sky-300 dark:hover:text-sky-200">
+                Voir tout le guide
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              {quickStart.map((step, index) => {
+                const Icon = step.icon;
+                return (
+                  <Link
+                    key={step.title}
+                    href={step.href}
+                    className="group rounded-2xl border border-border bg-card p-6 transition-shadow hover:shadow-lg hover:shadow-slate-200/60 dark:hover:shadow-slate-900/60"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="flex size-10 items-center justify-center rounded-xl bg-slate-950 text-white dark:bg-slate-800">
+                        <Icon className="size-5" />
+                      </span>
+                      <span className="font-mono text-xs text-slate-400">0{index + 1}</span>
+                    </div>
+                    <h3 className="mt-5 text-lg font-semibold tracking-[-0.03em] text-foreground">{step.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.description}</p>
+                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-foreground">
+                      {step.label}
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
         <section className="border-b border-border/70 bg-card" aria-label="AirLang en bref">
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-5 py-8 sm:px-8 lg:grid-cols-4">
             {stats.map((stat) => (
