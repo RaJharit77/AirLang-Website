@@ -10,6 +10,8 @@
 - Changelog du site disponible dans le footer.
 - Page `/installation` avec les méthodes Cargo, scripts, archive et sources.
 - Navigation latérale et mobile améliorées dans les chapitres du guide.
+- Fond animé global via `AmbientBackground` dans le layout racine, sur toutes les pages.
+- Section « Parcours de démarrage » sur la page d’accueil avec liens vers l’installation, le guide et les versions.
 
 ### Changed
 
