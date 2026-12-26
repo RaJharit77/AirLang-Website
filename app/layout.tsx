@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { AmbientBackground } from "@/components/ambient-background";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -37,7 +38,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          {children}
+          <AmbientBackground fixed />
+          <div className="relative z-10 flex min-h-full flex-1 flex-col">{children}</div>
         </ThemeProvider>
       </body>
     </html>

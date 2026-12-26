@@ -1,11 +1,12 @@
 import { cn } from "@/lib/utils";
 
-export function AmbientBackground({ forceDark = false }: { forceDark?: boolean }) {
+export function AmbientBackground({ forceDark = false, fixed = false }: { forceDark?: boolean; fixed?: boolean }) {
   return (
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute inset-0 -z-10 overflow-hidden",
+        "pointer-events-none overflow-hidden",
+        fixed ? "fixed inset-0 z-0" : "absolute inset-0 -z-10",
         forceDark && "dark",
       )}
     >
