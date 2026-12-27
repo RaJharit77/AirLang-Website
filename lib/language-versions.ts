@@ -12,13 +12,28 @@ export type LanguageVersion = {
 
 export const languageVersions: LanguageVersion[] = [
   {
+    "id": "v2.9.0",
+    "label": "2.9.0",
+    "status": "Version actuelle",
+    "title": "AirLang 2.9.0",
+    "description": "Add automatic documentation updates after CI",
+    "highlights": [
+      "Release GitHub la plus récente",
+      "Release GitHub",
+      "Publié le 2026-12-27"
+    ],
+    "tagUrl": "https://github.com/RaJharit77/AirLang/tree/v2.9.0",
+    "releaseUrl": "https://github.com/RaJharit77/AirLang/releases/tag/v2.9.0",
+    "publishedAt": "2026-12-27"
+  },
+  {
     "id": "v2.8.0",
     "label": "2.8.0",
-    "status": "Version actuelle",
+    "status": "Release GitHub",
     "title": "AirLang 2.8.0",
     "description": "Release 2.8.0: clean one-command install, no dependencies, no git clone",
     "highlights": [
-      "Release GitHub la plus récente",
+      "Tag GitHub",
       "Release GitHub",
       "Publié le 2026-12-26"
     ],

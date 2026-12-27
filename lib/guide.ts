@@ -19,7 +19,7 @@ export const guideChapters: GuideChapter[] = [
     "number": 1,
     "title": "Démarrer",
     "summary": "installer AirLang, lancer son premier programme",
-    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/main/docs/guide/01-demarrer.md",
+    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/v2.9.0/docs/guide/01-demarrer.md",
     "steps": [
       {
         "title": "Installer",
@@ -46,7 +46,7 @@ export const guideChapters: GuideChapter[] = [
     "number": 2,
     "title": "Variables et types",
     "summary": "=, const, Int / Float / Bool / String, interpolation",
-    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/main/docs/guide/02-variables-et-types.md",
+    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/v2.9.0/docs/guide/02-variables-et-types.md",
     "steps": [
       {
         "title": "Créer une variable",
@@ -83,7 +83,7 @@ export const guideChapters: GuideChapter[] = [
     "number": 3,
     "title": "Conditions et boucles",
     "summary": "if / unless / while / for, match, break / continue",
-    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/main/docs/guide/03-conditions-et-boucles.md",
+    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/v2.9.0/docs/guide/03-conditions-et-boucles.md",
     "steps": [
       {
         "title": "if / else if / else",
@@ -116,7 +116,7 @@ export const guideChapters: GuideChapter[] = [
     "number": 4,
     "title": "Fonctions",
     "summary": "paramètres, valeurs de retour, fermetures, map / filter / reduce",
-    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/main/docs/guide/04-fonctions.md",
+    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/v2.9.0/docs/guide/04-fonctions.md",
     "steps": [
       {
         "title": "Déclarer et appeler",
@@ -159,7 +159,7 @@ export const guideChapters: GuideChapter[] = [
     "number": 5,
     "title": "Listes, maps et chaînes",
     "summary": "List[T], Map[String, T], méthodes de chaînes",
-    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/main/docs/guide/05-collections.md",
+    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/v2.9.0/docs/guide/05-collections.md",
     "steps": [
       {
         "title": "List[T] : la liste typée",
@@ -187,7 +187,7 @@ export const guideChapters: GuideChapter[] = [
     "number": 6,
     "title": "Optionnels",
     "summary": "T? et null, sans jamais craindre le « null pointer »",
-    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/main/docs/guide/06-optionnels.md",
+    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/v2.9.0/docs/guide/06-optionnels.md",
     "steps": [
       {
         "title": "Le problème que ça règle",
@@ -219,7 +219,7 @@ export const guideChapters: GuideChapter[] = [
     "number": 7,
     "title": "Erreurs",
     "summary": "Result[T], ?, try / catch, fail",
-    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/main/docs/guide/07-erreurs.md",
+    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/v2.9.0/docs/guide/07-erreurs.md",
     "steps": [
       {
         "title": "Result[T] : un retour honnête",
@@ -262,7 +262,7 @@ export const guideChapters: GuideChapter[] = [
     "number": 8,
     "title": "Blueprints et traits",
     "summary": "objets, héritage, implements, dispatch dynamique",
-    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/main/docs/guide/08-blueprints-et-traits.md",
+    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/v2.9.0/docs/guide/08-blueprints-et-traits.md",
     "steps": [
       {
         "title": "Un blueprint : champs + méthodes",
@@ -295,7 +295,7 @@ export const guideChapters: GuideChapter[] = [
     "number": 9,
     "title": "Modules",
     "summary": "import, export, la bibliothèque standard",
-    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/main/docs/guide/09-modules.md",
+    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/v2.9.0/docs/guide/09-modules.md",
     "steps": [
       {
         "title": "La bibliothèque standard",
@@ -323,7 +323,7 @@ export const guideChapters: GuideChapter[] = [
     "number": 10,
     "title": "Tests et outils",
     "summary": "assert, air test, air fmt, air build, le REPL",
-    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/main/docs/guide/10-tests-et-outils.md",
+    "sourceUrl": "https://github.com/RaJharit77/AirLang/blob/v2.9.0/docs/guide/10-tests-et-outils.md",
     "steps": [
       {
         "title": "Écrire des tests dans le langage",

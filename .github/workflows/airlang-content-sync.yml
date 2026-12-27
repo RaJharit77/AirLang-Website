@@ -1,8 +1,8 @@
-name: AirLang content sync
+name: AirLang release sync
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -11,12 +11,12 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: airlang-content-sync
+  group: airlang-release-sync
   cancel-in-progress: false
 
 jobs:
   sync:
-    name: Synchroniser le contenu AirLang
+    name: Synchroniser une nouvelle release AirLang
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -33,7 +33,7 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Synchroniser le contenu
+      - name: Synchroniser la nouvelle release
         id: sync
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -42,21 +42,22 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SOURCE_SHA: ${{ steps.sync.outputs.source_sha }}
+          RELEASE_TAG: ${{ steps.sync.outputs.release_tag }}
         run: |
           if [ -z "$(git status --porcelain)" ]; then
-            echo "Aucun changement à synchroniser."
+            echo "Aucune nouvelle release à synchroniser."
             exit 0
           fi
-          branch="auto/airlang-content-${SOURCE_SHA:0:12}-$(date +%s)"
+          branch="auto/airlang-release-${SOURCE_SHA:0:12}-$(date +%s)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
           git add -- lib/language-versions.ts lib/guide.ts lib/installation.ts CHANGELOG.md
-          git commit -m "chore: sync AirLang content after CI"
+          git commit -m "chore: sync AirLang release content"
           git push -u origin "$branch"
           gh pr create \
             --draft \
             --base main \
             --head "$branch" \
-            --title "chore: sync AirLang content after CI" \
-            --body "Contenu AirLang synchronisé après le succès de la CI sur $SOURCE_SHA."
+            --title "chore: sync AirLang release content" \
+            --body "Contenu AirLang synchronisé pour la release $RELEASE_TAG (commit $SOURCE_SHA)."
