@@ -4,7 +4,7 @@ import { readFile, writeFile } from "node:fs/promises";
 const owner = "RaJharit77";
 const repo = "AirLang";
 const apiRoot = "https://api.github.com";
-const rawRoot = `https://raw.githubusercontent.com/${owner}/${repo}/main`;
+const rawRoot = `https://raw.githubusercontent.com/${owner}/${repo}`;
 
 const apiHeaders = {
   Accept: "application/vnd.github+json",
@@ -23,8 +23,8 @@ async function api(path) {
   return response.json();
 }
 
-async function raw(path) {
-  const response = await fetch(`${rawRoot}/${path}`, { headers: rawHeaders });
+async function raw(path, ref = "main") {
+  const response = await fetch(`${rawRoot}/${ref}/${path}`, { headers: rawHeaders });
   if (!response.ok) {
     throw new Error(`Fichier AirLang ${path} : ${response.status} ${response.statusText}`);
   }
@@ -190,8 +190,20 @@ function findLine(text, pattern, fallback) {
 
 async function main() {
   const force = process.argv.includes("--force");
-  const commit = await api(`/repos/${owner}/${repo}/commits/main`);
-  const sha = commit.sha;
+  const changelog = await readFile("CHANGELOG.md", "utf8");
+  const latestRelease = await api(`/repos/${owner}/${repo}/releases/latest`);
+  const releaseTag = latestRelease.tag_name;
+  const syncedRelease = changelog.match(/Release suivie : `([^`]+)`/)?.[1];
+
+  if (!force && syncedRelease === releaseTag) {
+    console.log(`La release ${releaseTag} est déjà synchronisée.`);
+    return;
+  }
+
+  const releaseCommit = await api(
+    `/repos/${owner}/${repo}/commits/${encodeURIComponent(releaseTag)}`,
+  );
+  const sha = releaseCommit.sha;
 
   if (!force) {
     const [checkRuns, status] = await Promise.all([
@@ -211,25 +223,29 @@ async function main() {
         .filter((check) => check.state !== "success")
         .map((check) => `${check.name}: ${check.state}`)
         .join(", ");
-      console.log(`CI AirLang non verte pour ${sha}${pending ? ` (${pending})` : ""}.`);
+      console.log(
+        `CI AirLang non verte pour la release ${releaseTag} (${sha})${pending ? ` (${pending})` : ""}.`,
+      );
       return;
     }
-    console.log(`CI AirLang verte pour ${sha}.`);
+    console.log(`CI AirLang verte pour la release ${releaseTag} (${sha}).`);
   }
 
   const [tags, releases, guideDirectory, guideReadme, rootReadme] = await Promise.all([
     api(`/repos/${owner}/${repo}/tags?per_page=100`),
     api(`/repos/${owner}/${repo}/releases?per_page=100`),
-    api(`/repos/${owner}/${repo}/contents/docs/guide?ref=main`),
-    raw("docs/guide/README.md"),
-    raw("README.md"),
+    api(
+      `/repos/${owner}/${repo}/contents/docs/guide?ref=${encodeURIComponent(releaseTag)}`,
+    ),
+    raw("docs/guide/README.md", releaseTag),
+    raw("README.md", releaseTag),
   ]);
 
   const chapterFiles = guideDirectory
     .filter((entry) => entry.type === "file" && entry.name.endsWith(".md") && entry.name !== "README.md")
     .sort((a, b) => a.name.localeCompare(b.name));
   const chapterMarkdown = await Promise.all(
-    chapterFiles.map((file) => raw(`docs/guide/${file.name}`)),
+    chapterFiles.map((file) => raw(`docs/guide/${file.name}`, releaseTag)),
   );
   const summaries = parseSummaries(guideReadme);
 
@@ -247,7 +263,7 @@ async function main() {
       number,
       title,
       summary,
-      sourceUrl: `https://github.com/${owner}/${repo}/blob/main/docs/guide/${file.name}`,
+      sourceUrl: `https://github.com/${owner}/${repo}/blob/${releaseTag}/docs/guide/${file.name}`,
       steps: parseSteps(markdown),
     };
   });
@@ -350,10 +366,10 @@ async function main() {
   ];
   await writeFile("lib/installation.ts", generateInstallation(installationMethods));
 
-  const changelog = await readFile("CHANGELOG.md", "utf8");
   const syncSection = [
     "<!-- AIRLANG-SYNC:START -->",
     "## Synchronisation AirLang",
+    `- Release suivie : \`${releaseTag}\``,
     `- Commit suivi : \`${sha}\``,
     `- Versions synchronisées : ${versions.map((version) => version.id).join(", ")}`,
     "<!-- AIRLANG-SYNC:END -->",
@@ -367,9 +383,12 @@ async function main() {
   await writeFile("CHANGELOG.md", updatedChangelog);
 
   if (process.env.GITHUB_OUTPUT) {
-    appendFileSync(process.env.GITHUB_OUTPUT, `source_sha=${sha}\n`);
+    appendFileSync(
+      process.env.GITHUB_OUTPUT,
+      `source_sha=${sha}\nrelease_tag=${releaseTag}\n`,
+    );
   }
-  console.log(`Contenu AirLang synchronisé pour ${sha}.`);
+  console.log(`Contenu AirLang synchronisé pour la release ${releaseTag} (${sha}).`);
 }
 
 main().catch((error) => {

@@ -2,8 +2,9 @@
 
 <!-- AIRLANG-SYNC:START -->
 ## Synchronisation AirLang
-- Commit suivi : `666e7a77ebfec9c6b694c970372802840bfa2e4e`
-- Versions synchronisées : v2.8.0, v2.7.0, v2.6.3, v2.6.2, v2.6.1, v2.6.0, v2.5.0, v2.4.0, v2.3.0, v2.2.0, v2.1.0, v2.0.0, v1.0.1, v1.0.0
+- Release suivie : `v2.9.0`
+- Commit suivi : `96aed205c4d151bab3f55e9f5695cb4aaaa1e9d1`
+- Versions synchronisées : v2.9.0, v2.8.0, v2.7.0, v2.6.3, v2.6.2, v2.6.1, v2.6.0, v2.5.0, v2.4.0, v2.3.0, v2.2.0, v2.1.0, v2.0.0, v1.0.1, v1.0.0
 <!-- AIRLANG-SYNC:END -->
 
 ## [Unreleased]
