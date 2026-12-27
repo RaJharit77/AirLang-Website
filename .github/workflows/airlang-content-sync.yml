@@ -1,0 +1,62 @@
+name: AirLang content sync
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: airlang-content-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Synchroniser le contenu AirLang
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Synchroniser le contenu
+        id: sync
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-airlang-content.mjs
+      - name: Créer la PR de synchronisation
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SOURCE_SHA: ${{ steps.sync.outputs.source_sha }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Aucun changement à synchroniser."
+            exit 0
+          fi
+          branch="auto/airlang-content-${SOURCE_SHA:0:12}-$(date +%s)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add -- lib/language-versions.ts lib/guide.ts lib/installation.ts CHANGELOG.md
+          git commit -m "chore: sync AirLang content after CI"
+          git push -u origin "$branch"
+          gh pr create \
+            --draft \
+            --base main \
+            --head "$branch" \
+            --title "chore: sync AirLang content after CI" \
+            --body "Contenu AirLang synchronisé après le succès de la CI sur $SOURCE_SHA."

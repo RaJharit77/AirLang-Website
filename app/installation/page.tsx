@@ -5,66 +5,19 @@ import { SitePage } from "@/components/site-page";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { languageVersions } from "@/lib/language-versions";
+import { installationMethods } from "@/lib/installation";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Installer AirLang",
 };
 
-type InstallationMethod = {
-  id: string;
-  icon: LucideIcon;
-  title: string;
-  subtitle: string;
-  description: string;
-  commands: string[];
-  href?: string;
-  hrefLabel?: string;
+const methodIcons: Record<string, LucideIcon> = {
+  cargo: Package,
+  scripts: Terminal,
+  archive: Download,
+  sources: GitBranch,
 };
-
-const methods: InstallationMethod[] = [
-  {
-    id: "cargo",
-    icon: Package,
-    title: "Cargo",
-    subtitle: "Tous OS · façon Rust",
-    description: "Installe le binaire autonome avec Rust. Le runtime, la stdlib et les paquets sont extraits dans ~/.airlang au premier lancement.",
-    commands: [`cargo install --git https://github.com/RaJharit77/AirLang air`],
-  },
-  {
-    id: "scripts",
-    icon: Terminal,
-    title: "Scripts d’installation",
-    subtitle: "Linux, macOS et Windows",
-    description: "Les scripts utilisent les binaires précompilés des releases et ajoutent air au PATH. Ils installent aussi l’extension VS Code si code est détecté.",
-    commands: [
-      `curl -fsSL https://raw.githubusercontent.com/RaJharit77/AirLang/main/install.sh | sh`,
-      `iwr https://raw.githubusercontent.com/RaJharit77/AirLang/main/install.ps1 | iex`,
-    ],
-  },
-  {
-    id: "archive",
-    icon: Download,
-    title: "Archive précompilée",
-    subtitle: "Sans script",
-    description: "Téléchargez l’archive de votre plateforme depuis les releases, décompressez-la et gardez les dossiers runtime, stdlib et packages ensemble.",
-    commands: [`export PATH="$PWD/airlang-linux-x86_64/bin:$PATH"`],
-    href: "https://github.com/RaJharit77/AirLang/releases/latest",
-    hrefLabel: "Voir les releases",
-  },
-  {
-    id: "sources",
-    icon: GitBranch,
-    title: "Depuis les sources",
-    subtitle: "Contributeurs",
-    description: "Clonez le repository et compilez le compilateur Rust. Git et Rust sont nécessaires.",
-    commands: [
-      `git clone https://github.com/RaJharit77/AirLang.git && cd AirLang`,
-      `cd compiler && cargo build --release && cd ..`,
-      `export PATH="$PWD/compiler/target/release:$PATH"`,
-    ],
-  },
-];
 
 export default function InstallationPage() {
   return (
@@ -84,8 +37,8 @@ export default function InstallationPage() {
         </div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {methods.map((method) => {
-            const Icon = method.icon;
+          {installationMethods.map((method) => {
+            const Icon = methodIcons[method.id] ?? Package;
             return (
               <article key={method.id} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
                 <div className="flex items-center gap-3">
