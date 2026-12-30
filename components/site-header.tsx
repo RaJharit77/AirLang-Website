@@ -10,12 +10,13 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const links = [
-  { href: "#langage", label: "Langage" },
+  { href: "/#langage", label: "Langage" },
   { href: "/installation", label: "Installation" },
   { href: "/versions", label: "Versions" },
   { href: "/guide", label: "Guide" },
-  { href: "#prerequis", label: "Prérequis" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/reference", label: "Référence" },
+  { href: "/#prerequis", label: "Prérequis" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export function SiteHeader() {

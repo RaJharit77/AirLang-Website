@@ -3,58 +3,64 @@ import Link from "next/link";
 import { ArrowUpRight, GitBranch } from "lucide-react";
 import { SitePage } from "@/components/site-page";
 import { Badge } from "@/components/ui/badge";
-import { languageVersions } from "@/lib/language-versions";
+import { VersionBadges } from "@/components/version-badges";
+import { getVersions } from "@/lib/airlang";
 
 export const metadata: Metadata = {
-  title: "Versions du langage AirLang",
+  title: "Évolution du langage AirLang",
 };
 
-export default function VersionsPage() {
+export default async function VersionsPage() {
+  const versions = await getVersions();
+  const majors = [...new Set(versions.map((version) => version.label.split(".")[0]))];
+
   return (
     <SitePage>
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-        <div className="max-w-2xl">
-          <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300">
-            <GitBranch />
-            Référentiel GitHub
-          </Badge>
-          <h1 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl">
-            Toutes les versions d’AirLang
-          </h1>
-          <p className="mt-5 text-lg leading-8 text-muted-foreground">
-            Les tags et releases du repo AirLang, du correctif 1.x à la version actuelle 2.6.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {languageVersions.map((version, index) => (
-            <Link
-              key={version.id}
-              href={`/versions/${version.id}`}
-              className="group flex flex-col rounded-2xl border border-border bg-card p-6 transition-shadow hover:shadow-lg hover:shadow-slate-200/60 dark:hover:shadow-slate-900/60"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <span className="font-mono text-sm text-sky-600 dark:text-sky-400">{version.id}</span>
-                {index === 0 ? (
-                  <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
-                    Latest
-                  </Badge>
-                ) : (
-                  <span className="text-xs text-muted-foreground">{version.status}</span>
-                )}
-              </div>
-              <h2 className="mt-4 text-lg font-semibold tracking-[-0.03em] text-foreground">
-                {version.title}
-              </h2>
-              <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">
-                {version.description}
-              </p>
-              <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
-                Voir la version
-                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-              </span>
-            </Link>
+      <section className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-20">
+        <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300">
+          <GitBranch />
+          {versions.length} versions
+        </Badge>
+        <h1 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl">
+          Toute l’évolution d’AirLang
+        </h1>
+        <p className="mt-5 text-lg leading-8 text-muted-foreground">
+          De la {versions.at(-1)?.label} à la {versions[0].label} : ce que chaque version apporte, et ce qu’elle
+          peut changer pour votre code.
+        </p>
+        <nav className="mt-6 flex gap-2" aria-label="Séries de versions">
+          {majors.map((major) => (
+            <a key={major} href={`#serie-${major}`} className="rounded-full border border-border bg-card px-4 py-1.5 text-sm">
+              {major}.x
+            </a>
           ))}
-        </div>
+        </nav>
+
+        {majors.map((major) => (
+          <div key={major} id={`serie-${major}`} className="scroll-mt-24">
+            <h2 className="mt-14 text-2xl font-semibold tracking-[-0.03em] text-foreground">Série {major}.x</h2>
+            <ol className="mt-6 space-y-6 border-l border-border pl-6">
+              {versions.filter((version) => version.label.startsWith(`${major}.`)).map((version) => (
+                <li key={version.id} className="relative rounded-2xl border border-border bg-card p-6">
+                  <span aria-hidden="true" className="absolute top-7 -left-[29px] size-2.5 rounded-full bg-sky-500" />
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h3 className="font-mono text-lg font-semibold text-foreground">{version.label}</h3>
+                    <VersionBadges version={version} />
+                  </div>
+                  {version.publishedAt && <p className="mt-1 text-xs text-muted-foreground">Publiée le {version.publishedAt}</p>}
+                  <p className="mt-3 text-sm leading-6 text-foreground">{version.summary}</p>
+                  <ul className="mt-3 list-disc space-y-1 pl-5 text-sm leading-6 text-muted-foreground">
+                    {version.highlights.filter((item) => item !== version.summary).map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                  <Link href={`/versions/${version.id}`} className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-sky-700 dark:text-sky-300">
+                    Détails de la {version.label}
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
       </section>
     </SitePage>
   );

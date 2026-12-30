@@ -18,7 +18,7 @@ AirLang est un langage lisible, à typage progressif, qui se compile en C puis e
 - Thèmes clair, sombre et système avec persistance du choix grâce à `next-themes`.
 - Design responsive pour ordinateur, tablette et mobile.
 - Démonstrations de code AirLang interactives avec copie dans le presse-papiers.
-- Sélecteur de documentation pour les versions 2.1, 2.0, 1.0 et l’archive 0.1.
+- Historique détaillé de toutes les versions, guide et référence, mis à jour à chaque release.
 - Animations au scroll avec GSAP ScrollTrigger et transitions avec Framer Motion.
 - Backgrounds adaptatifs avec grille 3D, halos et formes flottantes, désactivés en cas de `prefers-reduced-motion`.
 - Composants accessibles construits avec Shadcn UI et Base UI.
@@ -37,12 +37,19 @@ AirLang est un langage lisible, à typage progressif, qui se compile en C puis e
 | Gestion des paquets | pnpm 12.30.1 |
 | CI/CD | GitHub Actions, Vercel |
 
-## Documentation AirLang par version
+## Documentation automatique
 
-- **2.1 — actuelle** : [guide en 10 chapitres](https://github.com/RaJharit77/AirLang/blob/main/docs/guide/README.md), [spécification](https://github.com/RaJharit77/AirLang/blob/main/docs/spec.md) et [bibliothèque standard](https://github.com/RaJharit77/AirLang/tree/main/docs/stdlib).
-- **2.0** : [réécriture du compilateur en Rust et nouvelles commandes](https://github.com/RaJharit77/AirLang/blob/main/CHANGELOG.md).
-- **1.0** : [politique de syntaxe gelée et compatibilité 1.x](https://github.com/RaJharit77/AirLang/blob/main/docs/syntax-freeze.md).
-- **0.1 — archive** : [ancienne spécification](https://github.com/RaJharit77/AirLang/blob/main/docs/archive/spec_v0.1.md), conservée pour l’historique et les idées abandonnées.
+Le site ne recopie rien : versions, guide, spécification, bibliothèque standard et installation sont lus dans
+[AirLang](https://github.com/RaJharit77/AirLang) au tag de la dernière release (`lib/airlang.ts`).
+
+- Sans configuration, une nouvelle release apparaît en une heure environ (à la première visite qui suit).
+- Pour une mise à jour immédiate, définissez la même valeur `REVALIDATE_SECRET` dans les variables
+  d’environnement Vercel et dans les secrets Actions du dépôt AirLang, dont le workflow de release appelle
+  `POST /api/revalidate`.
+- `GITHUB_TOKEN` (facultatif, variable Vercel) évite les limites de l’API GitHub.
+
+Pour qu’une version soit bien documentée, ajoutez une section `## X.Y.Z` au `CHANGELOG.md` d’AirLang avant de
+poser le tag.
 
 ## Prérequis pour AirLang
 
