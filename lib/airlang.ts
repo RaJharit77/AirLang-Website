@@ -62,7 +62,7 @@ export type LanguageVersion = {
   tagUrl?: string;
 };
 
-type Release = { tag_name: string; html_url: string; published_at: string; draft: boolean };
+type Release = { tag_name: string; html_url: string; published_at: string; draft: boolean; body?: string };
 
 const GENERIC_HEADING = /^(ajouts|corrections?( \(.*\))?|changements( incompatibles)?|interne|tests|limites connues|garanties conservées|incompatibilités)$/i;
 
@@ -138,7 +138,18 @@ export async function getVersions(): Promise<LanguageVersion[]> {
   ]);
   const byTag = new Map((releases ?? []).filter((r) => !r.draft).map((r) => [r.tag_name, r]));
 
-  return parseChangelog(changelog).map(({ label, notes }) => {
+  const entries = parseChangelog(changelog);
+  // Release posée avant que le CHANGELOG ne soit daté : on reprend « Unreleased » ou les notes GitHub.
+  const tagged = ref.match(/^v(\d+\.\d+\.\d+)$/)?.[1];
+  if (tagged && !entries.some((entry) => entry.label === tagged)) {
+    const unreleased = changelog.replace(/\r/g, "").match(/^## +\[?Unreleased\]?[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/im)?.[1].trim();
+    entries.unshift({
+      label: tagged,
+      notes: unreleased || (releases?.find((r) => r.tag_name === ref)?.body ?? "Notes de version à venir."),
+    });
+  }
+
+  return entries.map(({ label, notes }) => {
     const id = `v${label}`;
     const release = byTag.get(id);
     return {
@@ -198,6 +209,12 @@ const mainDocs: ReferenceDoc[] = [
   { slug: "memory", title: "Mémoire", summary: "Le ramasse-miettes et ses réglages.", file: "docs/memory.md" },
 ];
 
+// Affichés seulement s'ils existent dans la release documentée.
+const optionalDocs: ReferenceDoc[] = [
+  { slug: "stability", title: "Stabilité", summary: "La politique de stabilité du langage.", file: "docs/stability.md" },
+  { slug: "dependencies", title: "Dépendances", summary: "Inventaire des dépendances et limites.", file: "docs/dependencies.md" },
+];
+
 export async function getReferenceDocs(): Promise<ReferenceDoc[]> {
   "use cache";
   cacheLife("hours");
@@ -206,8 +223,10 @@ export async function getReferenceDocs(): Promise<ReferenceDoc[]> {
   const listed = await api<{ name: string }[]>(`/contents/docs/stdlib?ref=${ref}`);
   // Liste de secours si l'API GitHub est indisponible ou limitée.
   const names = listed?.map((entry) => entry.name) ?? ["io.md", "list.md", "math.md", "string.md", "time.md"];
+  const docs = (await api<{ name: string }[]>(`/contents/docs?ref=${ref}`))?.map((entry) => entry.name) ?? [];
   return [
     ...mainDocs,
+    ...optionalDocs.filter((doc) => docs.includes(`${doc.slug}.md`)),
     ...names.filter((name) => name.endsWith(".md")).map((name) => {
       const moduleName = name.slice(0, -3);
       return {
@@ -255,7 +274,7 @@ export async function getInstallationMethods(): Promise<InstallationMethod[]> {
       title: "Cargo",
       subtitle: "Tous OS · façon Rust",
       description: "Installe le binaire autonome avec Rust ; runtime et stdlib sont extraits au premier lancement.",
-      commands: [find(/^cargo install --git/, `cargo install --git ${REPO_URL} air`)],
+      commands: [find(/^cargo install --git \S+ air$/, `cargo install --git ${REPO_URL} air`)],
     },
     {
       id: "archive",

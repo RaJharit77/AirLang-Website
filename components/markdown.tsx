@@ -14,7 +14,7 @@ function resolveLink(href: string, file: string, ref: string) {
   if (path === "docs/stdlib/") return "/reference";
   const stdlib = path.match(/^docs\/stdlib\/(.+)\.md$/)?.[1];
   if (stdlib) return `/reference/stdlib-${stdlib}`;
-  const doc = path.match(/^docs\/(spec|syntax-freeze|memory)\.md$/)?.[1];
+  const doc = path.match(/^docs\/(spec|syntax-freeze|memory|stability|dependencies)\.md$/)?.[1];
   if (doc) return `/reference/${doc}`;
   return `${REPO_URL}/blob/${ref}/${path}${url.hash}`;
 }
