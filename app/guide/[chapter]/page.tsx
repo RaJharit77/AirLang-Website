@@ -4,29 +4,32 @@ import { Suspense } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
 import { SitePage } from "@/components/site-page";
 import { Badge } from "@/components/ui/badge";
-import { getGuideChapter, guideChapters } from "@/lib/guide";
+import { Markdown } from "@/components/markdown";
+import { getDocument, getGuideChapters, REPO_URL } from "@/lib/airlang";
 import { cn } from "@/lib/utils";
 
-export function generateStaticParams() {
-  return guideChapters.map((chapter) => ({ chapter: chapter.slug }));
+export async function generateStaticParams() {
+  return (await getGuideChapters()).map((chapter) => ({ chapter: chapter.slug }));
 }
 
 async function ChapterDetails({ params }: { params: Promise<{ chapter: string }> }) {
   const { chapter: slug } = await params;
-  const chapter = getGuideChapter(slug);
+  const guideChapters = await getGuideChapters();
+  const chapter = guideChapters.find((item) => item.slug === slug);
 
   if (!chapter) {
     notFound();
   }
 
+  const { ref, markdown } = await getDocument(chapter.file);
   const index = guideChapters.findIndex((item) => item.slug === chapter.slug);
   const previous = guideChapters[index - 1];
   const next = guideChapters[index + 1];
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
-      <div className="grid gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
-        <aside className="lg:sticky lg:top-24 lg:h-fit">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[240px_minmax(0,1fr)]">
+        <aside className="min-w-0 lg:sticky lg:top-24 lg:h-fit">
           <Link href="/guide" className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground">
             <ArrowLeft className="size-4" />
             Guide AirLang
@@ -94,24 +97,9 @@ async function ChapterDetails({ params }: { params: Promise<{ chapter: string }>
             </div>
           )}
 
-          <ol className="mt-10 space-y-8">
-            {chapter.steps.map((step, stepIndex) => (
-              <li key={step.title} className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-                <div className="flex items-center gap-3">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-950 font-mono text-xs text-white dark:bg-slate-800">
-                    {stepIndex + 1}
-                  </span>
-                  <h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground">{step.title}</h2>
-                </div>
-                <p className="mt-3 text-sm leading-6 text-muted-foreground">{step.description}</p>
-                {step.code && (
-                  <pre className="mt-5 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm leading-6 text-slate-100">
-                    <code>{step.code}</code>
-                  </pre>
-                )}
-              </li>
-            ))}
-          </ol>
+          <div className="mt-10 rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <Markdown file={chapter.file} gitRef={ref}>{markdown}</Markdown>
+          </div>
 
           <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-4">
@@ -129,12 +117,12 @@ async function ChapterDetails({ params }: { params: Promise<{ chapter: string }>
               )}
             </div>
             <a
-              href={chapter.sourceUrl}
+              href={`${REPO_URL}/blob/${ref}/${chapter.file}`}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 text-sm font-medium text-sky-700 hover:text-sky-900 dark:text-sky-300 dark:hover:text-sky-200"
             >
-              Chapitre complet sur GitHub
+              Source sur GitHub
               <ArrowUpRight className="size-4" />
             </a>
           </div>

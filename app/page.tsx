@@ -29,10 +29,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { languageVersions } from "@/lib/language-versions";
+import { getVersions } from "@/lib/airlang";
 
 const stats = [
-  { value: languageVersions[0].label, label: "version stable" },
   { value: ".air", label: "fichiers sources" },
   { value: "C → natif", label: "chaîne de compilation" },
   { value: "100 %", label: "open source" },
@@ -146,10 +145,13 @@ const commands = [
   { command: "air repl", description: "explorer interactivement" },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const versions = await getVersions();
+  const version = versions[0].label;
+
   return (
     <SitePage>
-        <Hero />
+        <Hero version={version} />
         <section className="border-b border-border/70 bg-card/60" aria-label="Parcours de démarrage">
           <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -195,7 +197,7 @@ export default function Home() {
         </section>
         <section className="border-b border-border/70 bg-card" aria-label="AirLang en bref">
           <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-5 py-8 sm:px-8 lg:grid-cols-4">
-            {stats.map((stat) => (
+            {[{ value: version, label: "version stable" }, ...stats].map((stat) => (
               <div key={stat.label} className="border-border px-4 py-5 first:pl-0 last:pr-0 odd:border-r lg:border-r lg:last:border-r-0">
                 <div className="text-2xl font-semibold tracking-[-0.04em] text-foreground">{stat.value}</div>
                 <div className="mt-1 text-sm text-muted-foreground">{stat.label}</div>
@@ -247,13 +249,13 @@ export default function Home() {
                 Les versions, sans se perdre.
               </h2>
               <p className="mt-4 max-w-md leading-7 text-muted-foreground">
-                Consultez la documentation actuelle, les changements de la 2.0, la stabilité de la 1.x et les archives.
+                Les six dernières versions, avec leurs nouveautés et leur compatibilité. L’historique complet est à un clic.
               </p>
               <Badge variant="outline" className="mt-6 border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
-                Nouveauté du site · sélecteur interactif
+                Mis à jour à chaque release
               </Badge>
             </div>
-            <DocsVersions />
+            <DocsVersions versions={versions.slice(0, 6)} />
           </div>
         </section>
         <section id="philosophie" className="scroll-mt-20 border-y border-border/70 bg-slate-100 dark:bg-slate-950 py-20 sm:py-24">

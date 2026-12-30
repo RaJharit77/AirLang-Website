@@ -30,7 +30,7 @@ const questions = [
     value: "question-3",
     question: "Le compilateur est-il toujours en Python ?",
     answer:
-      "Depuis la 2.0, le compilateur principal est écrit en Rust. L’ancien compilateur Python est conservé dans compiler/ comme référence historique.",
+      "Depuis la 2.0, le compilateur principal est écrit en Rust. L’ancien compilateur Python est conservé dans legacy/python/ comme référence historique.",
   },
 ];
 

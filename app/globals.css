@@ -182,3 +182,19 @@
     animation: none;
   }
 }
+
+/* Rendu des documents Markdown du dépôt AirLang. */
+.doc-prose { font-size: 0.95rem; line-height: 1.75; overflow-wrap: break-word; }
+.doc-prose > :first-child { margin-top: 0; }
+.doc-prose h2 { margin: 2rem 0 0.75rem; font-size: 1.35rem; font-weight: 600; }
+.doc-prose h3 { margin: 1.5rem 0 0.5rem; font-size: 1.1rem; font-weight: 600; }
+.doc-prose p, .doc-prose ul, .doc-prose ol, .doc-prose table { margin: 0.85rem 0; }
+.doc-prose ul { list-style: disc; padding-left: 1.4rem; }
+.doc-prose ol { list-style: decimal; padding-left: 1.4rem; }
+.doc-prose a { text-decoration: underline; text-underline-offset: 3px; }
+.doc-prose code { font-family: var(--font-mono, monospace); font-size: 0.9em; background: var(--muted); border-radius: 4px; padding: 0.1em 0.35em; }
+.doc-prose pre { margin: 1rem 0; overflow-x: auto; border-radius: 0.75rem; background: #020617; color: #f1f5f9; padding: 1rem; }
+.doc-prose pre code { background: none; padding: 0; }
+.doc-prose table { width: 100%; border-collapse: collapse; }
+.doc-prose th, .doc-prose td { border: 1px solid var(--border); padding: 0.45rem 0.75rem; text-align: left; vertical-align: top; }
+.doc-prose blockquote { border-left: 3px solid var(--border); padding-left: 1rem; color: var(--muted-foreground); }

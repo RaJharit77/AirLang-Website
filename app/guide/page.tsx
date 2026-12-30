@@ -3,13 +3,15 @@ import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { SitePage } from "@/components/site-page";
 import { Badge } from "@/components/ui/badge";
-import { guideChapters } from "@/lib/guide";
+import { getGuideChapters } from "@/lib/airlang";
 
 export const metadata: Metadata = {
   title: "Guide pas à pas d’AirLang",
 };
 
-export default function GuidePage() {
+export default async function GuidePage() {
+  const guideChapters = await getGuideChapters();
+
   return (
     <SitePage>
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
@@ -22,7 +24,7 @@ export default function GuidePage() {
             Apprendre AirLang pas à pas
           </h1>
           <p className="mt-5 text-lg leading-8 text-muted-foreground">
-            Dix chapitres courts pour découvrir le langage, avec des exemples et les liens vers la documentation source.
+            {guideChapters.length} chapitres courts pour découvrir le langage, avec des exemples et les liens vers la documentation source.
           </p>
         </div>
         <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-border bg-gradient-to-r from-sky-50 to-indigo-50 p-6 dark:from-sky-950/40 dark:to-indigo-950/40 sm:flex-row sm:items-center sm:justify-between">
