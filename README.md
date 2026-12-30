@@ -18,11 +18,12 @@ AirLang est un langage lisible, à typage progressif, qui se compile en C puis e
 - Thèmes clair, sombre et système avec persistance du choix grâce à `next-themes`.
 - Design responsive pour ordinateur, tablette et mobile.
 - Démonstrations de code AirLang interactives avec copie dans le presse-papiers.
-- Sélecteur de documentation pour les versions 2.1, 2.0, 1.0 et l’archive 0.1.
+- Sélecteur de documentation pour toutes les versions publiées et l’archive 0.1.
 - Animations au scroll avec GSAP ScrollTrigger et transitions avec Framer Motion.
 - Backgrounds adaptatifs avec grille 3D, halos et formes flottantes, désactivés en cas de `prefers-reduced-motion`.
 - Composants accessibles construits avec Shadcn UI et Base UI.
 - Navigation mobile, FAQ, prérequis et commandes CLI réunis sur une page.
+- Installation recommandée avec `wind`, avec versions épinglables et archives multiplateformes.
 - CI GitHub Actions et déploiement Vercel après une CI réussie.
 
 ## Stack technique
@@ -39,19 +40,23 @@ AirLang est un langage lisible, à typage progressif, qui se compile en C puis e
 
 ## Documentation AirLang par version
 
-- **2.1 — actuelle** : [guide en 10 chapitres](https://github.com/RaJharit77/AirLang/blob/main/docs/guide/README.md), [spécification](https://github.com/RaJharit77/AirLang/blob/main/docs/spec.md) et [bibliothèque standard](https://github.com/RaJharit77/AirLang/tree/main/docs/stdlib).
+- **2.12 — actuelle** : [guide en 10 chapitres](https://github.com/RaJharit77/AirLang/blob/main/docs/guide/README.md), [spécification](https://github.com/RaJharit77/AirLang/blob/main/docs/spec.md) et [bibliothèque standard](https://github.com/RaJharit77/AirLang/tree/main/docs/stdlib).
 - **2.0** : [réécriture du compilateur en Rust et nouvelles commandes](https://github.com/RaJharit77/AirLang/blob/main/CHANGELOG.md).
 - **1.0** : [politique de syntaxe gelée et compatibilité 1.x](https://github.com/RaJharit77/AirLang/blob/main/docs/syntax-freeze.md).
 - **0.1 — archive** : [ancienne spécification](https://github.com/RaJharit77/AirLang/blob/main/docs/archive/spec_v0.1.md), conservée pour l’historique et les idées abandonnées.
 
 ## Prérequis pour AirLang
 
-- Rust 2021+ et Cargo pour compiler la CLI `air`.
-- `gcc` ou `clang` pour générer et lier le binaire natif.
-- Git pour cloner le dépôt source.
+- Rust 2021+ et Cargo uniquement pour installer `wind` depuis les sources.
+- `wind install` pour installer le SDK depuis les archives, sans Rust ni Git.
+- `gcc` ou `clang` pour générer et lier le binaire natif (MinGW-w64 sous Windows).
 - Des fichiers sources au format `.air`.
 
-Commandes essentielles : `air run`, `air check`, `air build`, `air emit-c`, `air test`, `air fmt` et `air repl`.
+Commandes essentielles : `wind install`, `wind update`, `air run`, `air check`, `air build`, `air emit-c`, `air test`, `air fmt` et `air repl`.
+
+## Stabilité
+
+Les releases stables d’AirLang ne sont pas limitées au 15 janvier 2027. `wind install vX.Y.Z` permet d’épingler une version et `wind update` de choisir explicitement la mise à jour.
 
 ## Développement du site
 

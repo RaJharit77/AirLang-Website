@@ -169,6 +169,22 @@ export function getLanguageVersion(id: string) {
 `;
 }
 
+function applyInstallationQuickstart(chapters, releaseTag) {
+  const chapter = chapters.find((item) => item.slug === "demarrer");
+  const step = chapter?.steps.find((item) => item.title === "Installer");
+  if (!step) return;
+  step.description =
+    "Installez wind avec Rust, puis installez le SDK AirLang. gcc ou clang sera nécessaire uniquement pour compiler vos programmes.";
+  step.code = [
+    "cargo install --git https://github.com/RaJharit77/AirLang wind",
+    "wind install",
+    "wind doctor",
+    "",
+    "air version",
+    `# air ${releaseTag.replace(/^v/, "")}`,
+  ].join("\n");
+}
+
 function generateInstallation(methods) {
   return `export type InstallationMethod = {
   id: string;
@@ -267,6 +283,7 @@ async function main() {
       steps: parseSteps(markdown),
     };
   });
+  applyInstallationQuickstart(chapters, releaseTag);
   await writeFile("lib/guide.ts", generateGuide(chapters));
 
   const releasesByTag = new Map(releases.map((release) => [release.tag_name, release]));
@@ -321,8 +338,8 @@ async function main() {
   const build = findLine(
     rootReadme,
     /cd compiler && cargo build --release/,
-    "cd compiler && cargo build --release && cd ..",
-  );
+    "cd compiler && cargo build --release --workspace && cd ..",
+  ).replace("cargo build --release &&", "cargo build --release --workspace &&");
   const sourcePath = findLine(
     rootReadme,
     /export PATH=.*compiler\/target\/release/,
@@ -330,6 +347,19 @@ async function main() {
   );
 
   const installationMethods = [
+    {
+      id: "wind",
+      title: "wind",
+      subtitle: "Tous OS · gestionnaire AirLang",
+      description:
+        "Installez wind avec Cargo, puis installez ou épinglez le SDK AirLang depuis les releases. Rust n'est requis que pour installer wind lui-même.",
+      commands: [
+        "cargo install --git https://github.com/RaJharit77/AirLang wind",
+        "wind install",
+      ],
+      href: `https://github.com/${owner}/${repo}/releases/latest`,
+      hrefLabel: "Voir les releases",
+    },
     {
       id: "cargo",
       title: "Cargo",
@@ -343,7 +373,7 @@ async function main() {
       title: "Scripts d’installation",
       subtitle: "Linux, macOS et Windows",
       description:
-        "Les scripts utilisent les binaires précompilés des releases et ajoutent air au PATH. Ils installent aussi l’extension VS Code si code est détecté.",
+        "Les scripts installent air et wind depuis les binaires précompilés des releases et donnent la marche à suivre pour le PATH. Ils installent aussi l’extension VS Code si code est détecté.",
       commands: [linux, windows],
     },
     {

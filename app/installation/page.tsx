@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 };
 
 const methodIcons: Record<string, LucideIcon> = {
+  wind: Package,
   cargo: Package,
   scripts: Terminal,
   archive: Download,
@@ -85,7 +86,7 @@ export default function InstallationPage() {
             </p>
             <pre className="mt-5 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm leading-6 text-slate-100">
               <code>{`nom = "Monde"
-print("Bonjour, {nom} !")`}</code>
+output "Bonjour, {nom} !"`}</code>
             </pre>
             <pre className="mt-3 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm leading-6 text-slate-100">
               <code>{`air version

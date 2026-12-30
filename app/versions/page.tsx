@@ -22,7 +22,7 @@ export default function VersionsPage() {
             Toutes les versions d’AirLang
           </h1>
           <p className="mt-5 text-lg leading-8 text-muted-foreground">
-            Les tags et releases du repo AirLang, du correctif 1.x à la version actuelle 2.6.
+            Les tags et releases du repo AirLang, du correctif 1.x à la version actuelle {languageVersions[0].label}.
           </p>
         </div>
         <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

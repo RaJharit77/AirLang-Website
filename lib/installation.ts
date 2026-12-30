@@ -10,6 +10,18 @@ export type InstallationMethod = {
 
 export const installationMethods: InstallationMethod[] = [
   {
+    "id": "wind",
+    "title": "wind",
+    "subtitle": "Tous OS · gestionnaire AirLang",
+    "description": "Installez wind avec Cargo, puis installez ou épinglez le SDK AirLang depuis les releases. Rust n'est requis que pour installer wind lui-même.",
+    "commands": [
+      "cargo install --git https://github.com/RaJharit77/AirLang wind",
+      "wind install"
+    ],
+    "href": "https://github.com/RaJharit77/AirLang/releases/latest",
+    "hrefLabel": "Voir les releases"
+  },
+  {
     "id": "cargo",
     "title": "Cargo",
     "subtitle": "Tous OS · façon Rust",
@@ -22,7 +34,7 @@ export const installationMethods: InstallationMethod[] = [
     "id": "scripts",
     "title": "Scripts d’installation",
     "subtitle": "Linux, macOS et Windows",
-    "description": "Les scripts utilisent les binaires précompilés des releases et ajoutent air au PATH. Ils installent aussi l’extension VS Code si code est détecté.",
+    "description": "Les scripts installent air et wind depuis les binaires précompilés des releases et donnent la marche à suivre pour le PATH. Ils installent aussi l’extension VS Code si code est détecté.",
     "commands": [
       "curl -fsSL https://raw.githubusercontent.com/RaJharit77/AirLang/main/install.sh | sh",
       "iwr https://raw.githubusercontent.com/RaJharit77/AirLang/main/install.ps1 | iex"
@@ -46,7 +58,7 @@ export const installationMethods: InstallationMethod[] = [
     "description": "Clonez le repository et compilez le compilateur Rust. Git et Rust sont nécessaires.",
     "commands": [
       "git clone https://github.com/RaJharit77/AirLang.git && cd AirLang",
-      "cd compiler && cargo build --release && cd ..",
+      "cd compiler && cargo build --release --workspace && cd ..",
       "export PATH=\"$PWD/compiler/target/release:$PATH\""
     ]
   }

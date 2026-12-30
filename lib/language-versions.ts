@@ -12,13 +12,58 @@ export type LanguageVersion = {
 
 export const languageVersions: LanguageVersion[] = [
   {
+    "id": "v2.12.0",
+    "label": "2.12.0",
+    "status": "Version actuelle",
+    "title": "AirLang 2.12.0",
+    "description": "ci: corriger les builds macOS de la release",
+    "highlights": [
+      "Release GitHub la plus récente",
+      "Release GitHub",
+      "Publié le 2026-12-30"
+    ],
+    "tagUrl": "https://github.com/RaJharit77/AirLang/tree/v2.12.0",
+    "releaseUrl": "https://github.com/RaJharit77/AirLang/releases/tag/v2.12.0",
+    "publishedAt": "2026-12-30"
+  },
+  {
+    "id": "v2.11.0",
+    "label": "2.11.0",
+    "status": "Release GitHub",
+    "title": "AirLang 2.11.0",
+    "description": "ci: split the darwin release build into two runner pools",
+    "highlights": [
+      "Tag GitHub",
+      "Release GitHub",
+      "Publié le 2026-12-28"
+    ],
+    "tagUrl": "https://github.com/RaJharit77/AirLang/tree/v2.11.0",
+    "releaseUrl": "https://github.com/RaJharit77/AirLang/releases/tag/v2.11.0",
+    "publishedAt": "2026-12-28"
+  },
+  {
+    "id": "v2.10.0",
+    "label": "2.10.0",
+    "status": "Release GitHub",
+    "title": "AirLang 2.10.0",
+    "description": "Release 2.10.0: echo replaces print as the way to display output",
+    "highlights": [
+      "Tag GitHub",
+      "Release GitHub",
+      "Publié le 2026-12-28"
+    ],
+    "tagUrl": "https://github.com/RaJharit77/AirLang/tree/v2.10.0",
+    "releaseUrl": "https://github.com/RaJharit77/AirLang/releases/tag/v2.10.0",
+    "publishedAt": "2026-12-28"
+  },
+  {
     "id": "v2.9.0",
     "label": "2.9.0",
-    "status": "Version actuelle",
+    "status": "Release GitHub",
     "title": "AirLang 2.9.0",
     "description": "Add automatic documentation updates after CI",
     "highlights": [
-      "Release GitHub la plus récente",
+      "Tag GitHub",
       "Release GitHub",
       "Publié le 2026-12-27"
     ],

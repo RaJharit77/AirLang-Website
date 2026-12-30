@@ -42,7 +42,7 @@ const quickStart = [
   {
     icon: Terminal,
     title: "Installez AirLang",
-    description: "Cargo, scripts ou sources : choisissez votre méthode d’installation.",
+    description: "wind, Cargo, scripts ou sources : choisissez votre méthode d’installation.",
     href: "/installation",
     label: "Voir l’installation",
   },
@@ -361,7 +361,7 @@ export default function Home() {
                   Installez AirLang en une commande.
                 </h2>
                 <p className="mt-4 max-w-lg leading-7 text-slate-400">
-                  Cargo, script Linux/macOS ou PowerShell : choisissez la méthode adaptée, puis suivez le guide pas à pas.
+                  wind, Cargo, script Linux/macOS ou PowerShell : choisissez la méthode adaptée, puis suivez le guide pas à pas.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Link
@@ -382,8 +382,8 @@ export default function Home() {
               </div>
               <div className="overflow-x-auto rounded-2xl border border-white/10 bg-black/20 p-5 font-mono text-xs leading-7 sm:text-sm">
                 <div className="mb-3 text-muted-foreground"># Installation rapide</div>
-                <div><span className="text-sky-400">$</span> cargo install --git https://github.com/RaJharit77/AirLang air</div>
-                <div><span className="text-sky-400">$</span> curl -fsSL https://raw.githubusercontent.com/RaJharit77/AirLang/main/install.sh | sh</div>
+                <div><span className="text-sky-400">$</span> cargo install --git https://github.com/RaJharit77/AirLang wind</div>
+                <div><span className="text-sky-400">$</span> wind install</div>
                 <div><span className="text-sky-400">$</span> air run examples/hello.air</div>
                 <div className="mt-3 flex items-center gap-2 text-emerald-400">
                   <Check className="size-4" />
