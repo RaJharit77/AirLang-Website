@@ -38,7 +38,7 @@ async function raw(ref: string, path: string) {
 /** Tag de la dernière release, ou `main` si l'API GitHub est indisponible. */
 export async function getDocsRef() {
   "use cache";
-  cacheLife("hours");
+  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
   cacheTag(CACHE_TAG);
   const release = await api<{ tag_name: string }>("/releases/latest");
   return release?.tag_name ?? "main";
@@ -67,11 +67,21 @@ type Release = { tag_name: string; html_url: string; published_at: string; draft
 const GENERIC_HEADING = /^(ajouts|corrections?( \(.*\))?|changements( incompatibles)?|interne|tests|limites connues|garanties conservées|incompatibilités)$/i;
 
 function plain(value: string) {
-  return value
+  const codeSpans: string[] = [];
+  const text = value
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/``([\s\S]*?)``/g, (_match: string, code: string) => {
+      codeSpans.push(code.trim());
+      return `@@AIRLANG_CODE_${codeSpans.length - 1}@@`;
+    })
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
-    .replace(/\*\*|`/g, "")
+    .replace(/`([^`\n]*)`/g, "$1")
+    .replace(/\*\*([\s\S]*?)\*\*/g, "$1")
+    .replace(/__([\s\S]*?)__/g, "$1")
+    .replace(/~~([\s\S]*?)~~/g, "$1")
     .replace(/\s+/g, " ")
     .trim();
+  return text.replace(/@@AIRLANG_CODE_(\d+)@@/g, (_match, index) => codeSpans[Number(index)]);
 }
 
 /** Regroupe les lignes en paragraphes et puces (les retours à la ligne du CHANGELOG sont repliés). */
@@ -127,27 +137,48 @@ function describe(label: string, notes: string) {
   };
 }
 
+function compareLabels(a: string, b: string) {
+  const aParts = a.split(".").map(Number);
+  const bParts = b.split(".").map(Number);
+  for (let index = 0; index < 3; index += 1) {
+    const difference = (bParts[index] ?? 0) - (aParts[index] ?? 0);
+    if (difference) return difference;
+  }
+  return b.localeCompare(a, undefined, { numeric: true });
+}
+
 export async function getVersions(): Promise<LanguageVersion[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
   cacheTag(CACHE_TAG);
   const ref = await getDocsRef();
   const [changelog, releases] = await Promise.all([
     raw(ref, "CHANGELOG.md"),
     api<Release[]>("/releases?per_page=100"),
   ]);
-  const byTag = new Map((releases ?? []).filter((r) => !r.draft).map((r) => [r.tag_name, r]));
+  const publishedReleases = (releases ?? []).filter((release) => !release.draft);
+  const byTag = new Map<string, Release>(
+    publishedReleases.map((release) => [release.tag_name, release] as const),
+  );
 
   const entries = parseChangelog(changelog);
-  // Release posée avant que le CHANGELOG ne soit daté : on reprend « Unreleased » ou les notes GitHub.
   const tagged = ref.match(/^v(\d+\.\d+\.\d+)$/)?.[1];
   if (tagged && !entries.some((entry) => entry.label === tagged)) {
     const unreleased = changelog.replace(/\r/g, "").match(/^## +\[?Unreleased\]?[^\n]*\n([\s\S]*?)(?=^## |(?![\s\S]))/im)?.[1].trim();
     entries.unshift({
       label: tagged,
-      notes: unreleased || (releases?.find((r) => r.tag_name === ref)?.body ?? "Notes de version à venir."),
+      notes: unreleased || (publishedReleases.find((release) => release.tag_name === ref)?.body ?? "Notes de version à venir."),
     });
   }
+
+  const labels = new Set(entries.map((entry) => entry.label));
+  for (const release of publishedReleases) {
+    const label = release.tag_name.replace(/^v/, "");
+    if (labels.has(label)) continue;
+    entries.push({ label, notes: release.body || "Notes de version à venir." });
+    labels.add(label);
+  }
+  entries.sort((a, b) => compareLabels(a.label, b.label));
 
   return entries.map(({ label, notes }) => {
     const id = `v${label}`;
@@ -161,14 +192,13 @@ export async function getVersions(): Promise<LanguageVersion[]> {
       ...describe(label, notes),
       publishedAt: release?.published_at.slice(0, 10),
       releaseUrl: release?.html_url,
-      // Les versions 0.x précèdent le premier tag du dépôt.
       tagUrl: label.startsWith("0.") ? undefined : `${REPO_URL}/tree/${id}`,
     };
   });
 }
 
 export async function getLatestLabel() {
-  return (await getVersions())[0].label;
+  return (await getVersions())[0]?.label ?? "inconnue";
 }
 
 /* ------------------------------------------------------------------- Guide */
@@ -177,7 +207,7 @@ export type GuideChapter = { slug: string; number: number; title: string; summar
 
 export async function getGuideChapters(): Promise<GuideChapter[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
   cacheTag(CACHE_TAG);
   const readme = await raw(await getDocsRef(), "docs/guide/README.md");
   return [...readme.matchAll(/^\|\s*(\d+)\s*\|\s*\[([^\]]+)\]\(([^)]+)\.md\)\s*\|\s*(.+?)\s*\|\s*$/gm)].map(
@@ -193,7 +223,7 @@ export async function getGuideChapters(): Promise<GuideChapter[]> {
 
 export async function getDocument(file: string) {
   "use cache";
-  cacheLife("hours");
+  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
   cacheTag(CACHE_TAG);
   const ref = await getDocsRef();
   return { ref, markdown: await raw(ref, file) };
@@ -217,7 +247,7 @@ const optionalDocs: ReferenceDoc[] = [
 
 export async function getReferenceDocs(): Promise<ReferenceDoc[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
   cacheTag(CACHE_TAG);
   const ref = await getDocsRef();
   const listed = await api<{ name: string }[]>(`/contents/docs/stdlib?ref=${ref}`);
@@ -253,7 +283,7 @@ export type InstallationMethod = {
 
 export async function getInstallationMethods(): Promise<InstallationMethod[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
   cacheTag(CACHE_TAG);
   const lines = (await raw(await getDocsRef(), "README.md")).split(/\r?\n/).map((line) => line.trim());
   const find = (pattern: RegExp, fallback: string) => lines.find((line) => pattern.test(line)) ?? fallback;

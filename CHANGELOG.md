@@ -4,15 +4,18 @@
 
 ### Documentation automatique
 
-- La documentation est lue directement depuis le dépôt AirLang à la dernière release (cache d’une heure, invalidation par `POST /api/revalidate`).
+- La documentation est lue directement depuis le dépôt AirLang à la dernière release (cache de 15 minutes à une heure, invalidation par `POST /api/revalidate`).
 - Page `/versions` en chronologie par série, avec type de version, compatibilité et notes complètes, y compris les préversions 0.x.
 - Guide rendu en entier (tableaux, exemples et sorties) et nouvelle section `/reference` (spécification, bibliothèque standard).
 - Suppression du script de synchronisation et des fichiers générés.
+- Appel de `/api/revalidate` par la release AirLang, avec fallback de cache de 15 minutes à une heure.
+- Ajout des releases absentes du changelog à partir de leurs notes GitHub et tri numérique des versions.
+- Préservation de la syntaxe AirLang dans les résumés.
 
 ### Added
 
 - Documentation de `wind`, des versions épinglables et de la politique de stabilité d’AirLang.
-- Routes dynamiques `/versions/[version]` pour les 9 versions AirLang issues des tags et releases GitHub.
+- Routes dynamiques `/versions/[version]` pour toutes les versions AirLang issues du changelog, des tags et des releases GitHub.
 - Routes dynamiques `/guide/[chapter]` pour les 10 chapitres du guide pas à pas.
 - Pages de liste `/versions` et `/guide`, avec liens vers les releases, les tags et la documentation source.
 - Changelog du site disponible dans le footer.
