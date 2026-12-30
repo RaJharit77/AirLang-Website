@@ -260,10 +260,22 @@ export async function getInstallationMethods(): Promise<InstallationMethod[]> {
 
   return [
     {
+      id: "wind",
+      title: "wind",
+      subtitle: "Recommandé · tous OS",
+      description: "Installe le gestionnaire AirLang avec Rust, puis installe ou épingle le SDK depuis les releases.",
+      commands: [
+        find(/^cargo install --git \S+ wind$/, `cargo install --git ${REPO_URL} wind`),
+        "wind install",
+      ],
+      href: `${REPO_URL}/releases/latest`,
+      hrefLabel: "Voir les releases",
+    },
+    {
       id: "scripts",
       title: "Scripts d’installation",
-      subtitle: "Recommandé · Linux, macOS et Windows",
-      description: "Téléchargent le binaire précompilé de la dernière release et ajoutent air au PATH.",
+      subtitle: "Linux, macOS et Windows",
+      description: "Téléchargent les binaires précompilés de la dernière release et ajoutent air et wind au PATH.",
       commands: [
         find(/^curl -fsSL \S+install\.sh \| sh$/, `curl -fsSL ${RAW}/main/install.sh | sh`),
         find(/^iwr \S+install\.ps1 \| iex$/, `iwr ${RAW}/main/install.ps1 | iex`),
@@ -292,7 +304,7 @@ export async function getInstallationMethods(): Promise<InstallationMethod[]> {
       description: "Clonez le dépôt et compilez le compilateur Rust. Git et Rust sont nécessaires.",
       commands: [
         find(/^git clone \S+AirLang\.git/, `git clone ${REPO_URL}.git && cd AirLang`),
-        find(/^cd compiler && cargo build --release/, "cd compiler && cargo build --release && cd .."),
+        find(/^cd compiler && cargo build --release/, "cd compiler && cargo build --release --workspace && cd .."),
         find(/^export PATH=.*compiler\/target\/release/, 'export PATH="$PWD/compiler/target/release:$PATH"'),
       ],
     },
