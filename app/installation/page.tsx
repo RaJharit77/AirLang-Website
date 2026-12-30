@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 const methodIcons: Record<string, LucideIcon> = {
+  wind: Package,
   cargo: Package,
   scripts: Terminal,
   archive: Download,

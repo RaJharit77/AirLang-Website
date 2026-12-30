@@ -19,6 +19,7 @@ AirLang est un langage lisible, à typage progressif, qui se compile en C puis e
 - Design responsive pour ordinateur, tablette et mobile.
 - Démonstrations de code AirLang interactives avec copie dans le presse-papiers.
 - Historique détaillé de toutes les versions, guide et référence, mis à jour à chaque release.
+- Installation recommandée avec `wind`, versions épinglables, archives multiplateformes et gestion native des paquets AirLang embarqués.
 - Animations au scroll avec GSAP ScrollTrigger et transitions avec Framer Motion.
 - Backgrounds adaptatifs avec grille 3D, halos et formes flottantes, désactivés en cas de `prefers-reduced-motion`.
 - Composants accessibles construits avec Shadcn UI et Base UI.
@@ -55,12 +56,16 @@ Les changements de code du site suivent, eux, le chemin CI/CD Vercel classique.
 
 ## Prérequis pour AirLang
 
-- Rust 2021+ et Cargo pour compiler la CLI `air`.
-- `gcc` ou `clang` pour générer et lier le binaire natif.
-- Git pour cloner le dépôt source.
+- `wind install` pour installer le SDK sans Rust ni Git ; Rust et Cargo sont nécessaires uniquement pour installer `wind` lui-même ou compiler depuis les sources.
+- `gcc` ou `clang` pour générer et lier le binaire natif (MinGW-w64 sous Windows).
+- Git uniquement pour cloner le dépôt source.
 - Des fichiers sources au format `.air`.
 
-Commandes essentielles : `air run`, `air check`, `air build`, `air emit-c`, `air test`, `air fmt` et `air repl`.
+Commandes essentielles : `wind install`, `wind update`, `air run`, `air check`, `air build`, `air emit-c`, `air test`, `air fmt`, `air lint` et `air repl`.
+
+## Stabilité et versions
+
+Les releases stables d’AirLang n’ont pas de date d’expiration et n’imposent pas de mise à jour au 15 janvier 2027. Utilisez `wind install vX.Y.Z` pour figer une version ou `wind update` pour choisir explicitement la release suivante.
 
 ## Développement du site
 
