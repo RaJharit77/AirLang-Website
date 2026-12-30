@@ -13,7 +13,7 @@ export const installationMethods: InstallationMethod[] = [
     "id": "wind",
     "title": "wind",
     "subtitle": "Tous OS · gestionnaire AirLang",
-    "description": "Installez wind avec Cargo, puis installez ou épinglez le SDK AirLang depuis les releases. Rust n'est requis que pour installer wind lui-même.",
+    "description": "Installez wind avec Cargo, puis installez ou épinglez le SDK AirLang. La gestion des paquets est native et les sources AirLang sont embarquées dans wind.",
     "commands": [
       "cargo install --git https://github.com/RaJharit77/AirLang wind",
       "wind install"

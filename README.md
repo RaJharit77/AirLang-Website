@@ -23,7 +23,7 @@ AirLang est un langage lisible, à typage progressif, qui se compile en C puis e
 - Backgrounds adaptatifs avec grille 3D, halos et formes flottantes, désactivés en cas de `prefers-reduced-motion`.
 - Composants accessibles construits avec Shadcn UI et Base UI.
 - Navigation mobile, FAQ, prérequis et commandes CLI réunis sur une page.
-- Installation recommandée avec `wind`, avec versions épinglables et archives multiplateformes.
+- Installation recommandée avec `wind`, avec versions épinglables, archives multiplateformes et gestion native des paquets AirLang embarqués.
 - CI GitHub Actions et déploiement Vercel après une CI réussie.
 
 ## Stack technique

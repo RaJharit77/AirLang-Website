@@ -11,7 +11,7 @@
 
 ### Added
 
-- Méthode d’installation `wind` dans la page `/installation` et le guide de démarrage.
+- Méthode d’installation `wind` dans la page `/installation` et le guide de démarrage, avec gestion native des paquets AirLang embarqués.
 - Installation épinglable et politique de stabilité sans expiration au 15 janvier 2027.
 - Routes dynamiques `/versions/[version]` pour toutes les versions AirLang issues des tags et releases GitHub.
 - Routes dynamiques `/guide/[chapter]` pour les 10 chapitres du guide pas à pas.
