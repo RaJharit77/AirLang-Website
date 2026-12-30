@@ -42,14 +42,16 @@ AirLang est un langage lisible, à typage progressif, qui se compile en C puis e
 Le site ne recopie rien : versions, guide, spécification, bibliothèque standard et installation sont lus dans
 [AirLang](https://github.com/RaJharit77/AirLang) au tag de la dernière release (`lib/airlang.ts`).
 
-- Sans configuration, une nouvelle release apparaît en une heure environ (à la première visite qui suit).
-- Pour une mise à jour immédiate, définissez la même valeur `REVALIDATE_SECRET` dans les variables
-  d’environnement Vercel et dans les secrets Actions du dépôt AirLang, dont le workflow de release appelle
-  `POST /api/revalidate`.
+- Après la publication des archives, le workflow `Release` d’AirLang appelle `POST /api/revalidate` avec le tag.
+- Pour une invalidation immédiate, définissez la même valeur `REVALIDATE_SECRET` dans les variables d’environnement
+  Vercel et dans les secrets Actions du dépôt AirLang. Sans ce secret, l’API répond `503`.
+- Sans invalidation, le cache se recharge en arrière-plan après 15 minutes et expire au plus tard après une heure.
+  Les docs sont ainsi actualisées sans push sur `main` ni nouveau déploiement Vercel pour un simple changement de docs.
+- Si une release est absente du `CHANGELOG.md`, ses notes GitHub sont utilisées pour ne pas la faire disparaître.
 - `GITHUB_TOKEN` (facultatif, variable Vercel) évite les limites de l’API GitHub.
 
-Pour qu’une version soit bien documentée, ajoutez une section `## X.Y.Z` au `CHANGELOG.md` d’AirLang avant de
-poser le tag.
+Pour une documentation complète, ajoutez une section `## X.Y.Z` au `CHANGELOG.md` d’AirLang avant de poser le tag.
+Les changements de code du site suivent, eux, le chemin CI/CD Vercel classique.
 
 ## Prérequis pour AirLang
 

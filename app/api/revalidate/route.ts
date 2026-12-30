@@ -14,6 +14,8 @@ export async function POST(request: Request) {
   if (!timingSafeEqual(digest(given), digest(`Bearer ${secret}`))) {
     return Response.json({ error: "Non autorisé" }, { status: 401 });
   }
+  const body = (await request.json().catch(() => null)) as { tag?: unknown } | null;
+  const tag = typeof body?.tag === "string" && body.tag.trim() ? body.tag.trim() : undefined;
   revalidateTag(CACHE_TAG, { expire: 0 });
-  return Response.json({ revalidated: true });
+  return Response.json({ revalidated: true, ...(tag ? { tag } : {}) });
 }
