@@ -5,25 +5,18 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { languageVersions } from "@/lib/language-versions";
 
 const examples = [
   {
     id: "hello",
     label: "Hello",
     filename: "hello.air",
-    code: `import io
+    code: `name = "Monde"
+output "Bonjour, {name} !"
 
-fun main()
-    name = "Monde"
-    print("Bonjour, " + name + " !")
-
-    for i in 1..5
-        print("Itération {i}")
-    end
-end
-
-main()`,
+for i in 1..4
+    output "Itération {i}"
+end`,
   },
   {
     id: "blueprint",
@@ -33,16 +26,12 @@ main()`,
     name: String
 
     fun describe()
-        print("Je m'appelle {name}")
+        output "Je m'appelle {name}"
     end
 end
 
-fun main()
-    person = Person.new(name: "Ana")
-    person.describe()
-end
-
-main()`,
+person = Person.new(name: "Ana")
+person.describe()`,
   },
   {
     id: "result",
@@ -55,20 +44,16 @@ main()`,
     return Ok(a / b)
 end
 
-fun main()
-    match divide(10.0, 2.0)
-        Ok(value) => print("Résultat : {value}")
-        Err(message) => print(message)
-    end
-end
-
-main()`,
+match divide(10.0, 2.0)
+    Ok(value) => echo("Résultat : {value}")
+    Err(message) => echo(message)
+end`,
   },
 ] as const;
 
 type CopyState = "idle" | "copied" | "error";
 
-export function CodePlayground() {
+export function CodePlayground({ version }: { version: string }) {
   const [activeId, setActiveId] = useState<(typeof examples)[number]["id"]>("hello");
   const [copyState, setCopyState] = useState<CopyState>("idle");
   const active = examples.find((example) => example.id === activeId) ?? examples[0];
@@ -142,7 +127,7 @@ export function CodePlayground() {
       <div className="flex items-center justify-between border-t border-white/10 px-5 py-3 font-mono text-[11px] text-slate-500">
         <span className="inline-flex items-center gap-2">
           <Terminal className="size-3.5" />
-          AirLang {languageVersions[0].label}
+          AirLang {version}
         </span>
         <span>.air → C → natif</span>
       </div>

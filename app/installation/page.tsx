@@ -4,8 +4,7 @@ import { ArrowRight, BookOpen, Check, Download, GitBranch, Package, Terminal, ty
 import { SitePage } from "@/components/site-page";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { languageVersions } from "@/lib/language-versions";
-import { installationMethods } from "@/lib/installation";
+import { getInstallationMethods, getLatestLabel } from "@/lib/airlang";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -19,14 +18,16 @@ const methodIcons: Record<string, LucideIcon> = {
   sources: GitBranch,
 };
 
-export default function InstallationPage() {
+export default async function InstallationPage() {
+  const [installationMethods, latest] = await Promise.all([getInstallationMethods(), getLatestLabel()]);
+
   return (
     <SitePage>
       <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="max-w-3xl">
           <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300">
             <Terminal />
-            AirLang {languageVersions[0].label} · stable
+            AirLang {latest} · stable
           </Badge>
           <h1 className="mt-5 text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl">
             Installez AirLang en quelques secondes.
@@ -85,7 +86,7 @@ export default function InstallationPage() {
             </p>
             <pre className="mt-5 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm leading-6 text-slate-100">
               <code>{`nom = "Monde"
-print("Bonjour, {nom} !")`}</code>
+output "Bonjour, {nom} !"`}</code>
             </pre>
             <pre className="mt-3 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm leading-6 text-slate-100">
               <code>{`air version

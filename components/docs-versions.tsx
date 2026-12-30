@@ -4,20 +4,20 @@ import { useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
-import { languageVersions } from "@/lib/language-versions";
+import type { LanguageVersion } from "@/lib/airlang";
+import { VersionBadges } from "@/components/version-badges";
 import { cn } from "@/lib/utils";
 
-export function DocsVersions() {
-  const [activeId, setActiveId] = useState(languageVersions[0].id);
-  const active = languageVersions.find((version) => version.id === activeId) ?? languageVersions[0];
+export function DocsVersions({ versions }: { versions: LanguageVersion[] }) {
+  const [activeId, setActiveId] = useState(versions[0].id);
+  const active = versions.find((version) => version.id === activeId) ?? versions[0];
   const panelId = `docs-panel-${active.id}`;
 
   return (
     <div>
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Versions de la documentation">
-        {languageVersions.map((version) => (
+        {versions.map((version) => (
           <button
             key={version.id}
             id={`docs-tab-${version.id}`}
@@ -51,16 +51,14 @@ export function DocsVersions() {
         >
           <div className="flex items-start justify-between gap-4">
             <div>
-              <Badge variant="outline" className="border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300">
-                {active.status}
-              </Badge>
+              <VersionBadges version={active} />
               <h3 className="mt-4 text-xl font-semibold tracking-[-0.03em] text-foreground">
-                {active.title}
+                AirLang {active.label}
               </h3>
             </div>
             <span className="font-mono text-sm text-slate-400">v{active.label}</span>
           </div>
-          <p className="mt-4 text-sm leading-6 text-muted-foreground">{active.description}</p>
+          <p className="mt-4 text-sm leading-6 text-muted-foreground">{active.summary}</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {active.highlights.map((highlight) => (
               <li key={highlight} className="flex items-start gap-2 text-sm text-muted-foreground">
@@ -88,15 +86,6 @@ export function DocsVersions() {
                 <ArrowUpRight />
               </a>
             )}
-            <a
-              href={active.tagUrl}
-              target="_blank"
-              rel="noreferrer"
-              className={cn(buttonVariants({ variant: "outline", size: "sm" }), "h-9 rounded-full")}
-            >
-              Code source
-              <ArrowUpRight />
-            </a>
           </div>
           <Link href="/versions" className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-sky-700 hover:text-sky-900 dark:text-sky-300 dark:hover:text-sky-200">
             Toutes les versions

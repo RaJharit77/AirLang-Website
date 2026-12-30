@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { AirLangLogo, GitHubIcon } from "@/components/brand";
 import { getWebsiteRelease } from "@/lib/github-release";
-import { languageVersions } from "@/lib/language-versions";
+import { getLatestLabel } from "@/lib/airlang";
 
 type FooterLink = {
   href: string;
@@ -24,16 +24,17 @@ const footerGroups: { title: string; icon: LucideIcon; links: FooterLink[] }[] =
     links: [
       { href: "/versions", label: "Versions" },
       { href: "/guide", label: "Guide pas à pas" },
+      { href: "/reference", label: "Référence" },
       { href: "/installation", label: "Installation" },
-      { href: "#philosophie", label: "Philosophie" },
-      { href: "#prerequis", label: "Prérequis" },
+      { href: "/#philosophie", label: "Philosophie" },
+      { href: "/#prerequis", label: "Prérequis" },
     ],
   },
   {
     title: "Documentation",
     icon: BookOpen,
     links: [
-      { href: "#documentation", label: "Documentation" },
+      { href: "/#documentation", label: "Documentation" },
       {
         href: "https://github.com/RaJharit77/AirLang/blob/main/docs/guide/README.md",
         label: "Guide",
@@ -53,13 +54,13 @@ const footerGroups: { title: string; icon: LucideIcon; links: FooterLink[] }[] =
       { href: "https://github.com/RaJharit77/AirLang", label: "GitHub", external: true },
       { href: "https://airlang-official-website.vercel.app", label: "Site Vercel", external: true },
       { href: "https://github.com/RaJharit77/AirLang-Website/blob/main/CHANGELOG.md", label: "Changelog du site", external: true },
-      { href: "#installation", label: "Installer" },
+      { href: "/#installation", label: "Installer" },
     ],
   },
 ];
 
 export async function SiteFooter() {
-  const websiteRelease = await getWebsiteRelease();
+  const [websiteRelease, latest] = await Promise.all([getWebsiteRelease(), getLatestLabel()]);
 
   return (
     <footer className="relative overflow-hidden border-t border-border/70 bg-card">
@@ -84,7 +85,7 @@ export async function SiteFooter() {
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-xs text-muted-foreground">
                 <span className="size-2 rounded-full bg-emerald-500" />
-                Open source · AirLang {languageVersions[0].label}
+                Open source · AirLang {latest}
               </div>
               <a
                 href={websiteRelease.url}

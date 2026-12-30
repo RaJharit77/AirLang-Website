@@ -8,9 +8,8 @@ import { CodePlayground } from "@/components/code-playground";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { languageVersions } from "@/lib/language-versions";
 
-export function Hero() {
+export function Hero({ version }: { version: string }) {
   const reduceMotion = useReducedMotion();
   const reveal = (delay: number) => ({
     initial: reduceMotion ? false : { opacity: 0, y: 24 },
@@ -26,7 +25,7 @@ export function Hero() {
           <motion.div {...reveal(0)}>
             <Badge variant="outline" className="h-7 rounded-full border-sky-200 bg-card/70 px-3 text-sky-700 dark:border-sky-800 dark:bg-sky-950/40 dark:text-sky-300">
               <Sparkles />
-              AirLang {languageVersions[0].label} · stable
+              AirLang {version} · stable
             </Badge>
           </motion.div>
           <motion.h1
@@ -82,7 +81,7 @@ export function Hero() {
             aria-hidden="true"
             className="absolute -inset-4 -z-10 rounded-[2rem] bg-gradient-to-br from-sky-200/70 via-card to-indigo-200/60 blur-2xl"
           />
-          <CodePlayground />
+          <CodePlayground version={version} />
         </motion.div>
       </div>
     </section>
