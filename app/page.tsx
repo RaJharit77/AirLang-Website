@@ -42,7 +42,7 @@ const quickStart = [
   {
     icon: Terminal,
     title: "Installez AirLang",
-    description: "wind, Cargo, scripts ou sources : choisissez votre méthode d’installation.",
+    description: "Installez air et wind avec un script, sans Git, Rust ni clone du dépôt.",
     href: "/installation",
     label: "Voir l’installation",
   },
@@ -116,8 +116,8 @@ const principles = [
 const requirements = [
   {
     icon: Package,
-    title: "Rust 2021+ et Cargo",
-    description: "Pour compiler la CLI air depuis les sources.",
+    title: "Binaires précompilés",
+    description: "air et wind installés sans Rust ni Cargo.",
   },
   {
     icon: Cpu,
@@ -126,8 +126,8 @@ const requirements = [
   },
   {
     icon: GitBranch,
-    title: "Git",
-    description: "Pour cloner le dépôt et récupérer les sources.",
+    title: "Aucun clone",
+    description: "Git n’est pas nécessaire pour installer AirLang.",
   },
   {
     icon: FileCode,
@@ -146,11 +146,8 @@ const commands = [
   { command: "air repl", description: "explorer interactivement" },
 ];
 
-const quickInstallCommands = [
-  "cargo install --git https://github.com/RaJharit77/AirLang wind",
-  "wind install",
-  "air run examples/hello.air",
-].join("\n");
+const linuxInstallCommand = "curl -fsSL https://raw.githubusercontent.com/RaJharit77/AirLang/main/install.sh | sh";
+const windowsInstallCommand = "iwr https://raw.githubusercontent.com/RaJharit77/AirLang/main/install.ps1 | iex";
 
 export default async function Home() {
   const versions = await getVersions();
@@ -371,7 +368,7 @@ export default async function Home() {
                   Installez AirLang en une commande.
                 </h2>
                 <p className="mt-4 max-w-lg leading-7 text-slate-400">
-                  wind, Cargo, script Linux/macOS ou PowerShell : choisissez la méthode adaptée, puis suivez le guide pas à pas.
+                  Un script Linux/macOS ou PowerShell installe air et wind sans Git, Rust ni clone, puis suivez le guide pas à pas.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Link
@@ -391,13 +388,18 @@ export default async function Home() {
                 </div>
               </div>
               <div className="overflow-x-auto rounded-2xl border border-white/10 bg-black/20 p-5 font-mono text-xs leading-7 sm:text-sm">
-                <div className="mb-3 flex items-center justify-between gap-3 text-muted-foreground">
-                  <span># Installation rapide</span>
-                  <CopyButton value={quickInstallCommands} className="text-slate-400 hover:bg-white/10 hover:text-white" />
+                <div className="mb-3 text-muted-foreground"># Installation rapide</div>
+                <div className="flex items-center justify-between gap-3 text-slate-400">
+                  <span>Linux/macOS</span>
+                  <CopyButton value={linuxInstallCommand} label="Copier la commande Linux/macOS" className="text-slate-400 hover:bg-white/10 hover:text-white" />
                 </div>
-                <div><span className="text-sky-400">$</span> cargo install --git https://github.com/RaJharit77/AirLang wind</div>
-                <div><span className="text-sky-400">$</span> wind install</div>
-                <div><span className="text-sky-400">$</span> air run examples/hello.air</div>
+                <div className="break-all"><span className="text-sky-400">$</span> {linuxInstallCommand}</div>
+                <div className="mt-3 flex items-center justify-between gap-3 text-slate-400">
+                  <span>Windows (PowerShell)</span>
+                  <CopyButton value={windowsInstallCommand} label="Copier la commande Windows PowerShell" className="text-slate-400 hover:bg-white/10 hover:text-white" />
+                </div>
+                <div className="break-all"><span className="text-sky-400">$</span> {windowsInstallCommand}</div>
+                <div className="mt-3"><span className="text-sky-400">$</span> air run examples/hello.air</div>
                 <div className="mt-3 flex items-center gap-2 text-emerald-400">
                   <Check className="size-4" />
                   Bonjour, Monde !
