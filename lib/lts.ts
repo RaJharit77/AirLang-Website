@@ -189,4 +189,44 @@ end
 
 main()`,
   },
+  {
+    id: "collections",
+    level: "Annexe",
+    title: "Collections",
+    description: "Listes, jointure de chaînes et maps.",
+    filename: "extra/collections.air",
+    code: `import io
+
+fun main()
+    numbers = [3, 1, 2]
+    numbers.append(4)
+    output numbers.sort()
+
+    words = ["air", "lang"]
+    output words.join("-")
+
+    ages = {"alice": 30}
+    ages["bob"] = 25
+    output ages.has("alice"), ages.has("zed"), len(ages)
+end
+
+main()`,
+  },
+  {
+    id: "modules",
+    level: "Annexe",
+    title: "Modules",
+    description: "Import de fichier et blueprint exporté.",
+    filename: "extra/modules/main.air",
+    code: `import io
+import "./geometry"
+
+fun main()
+    output "Aire du cercle : {geometry.circle_area(2.0)}"
+    box = geometry.Rectangle.new(width: 3, height: 4)
+    output "Aire du rectangle : {box.area()}"
+end
+
+main()`,
+  },
 ];
