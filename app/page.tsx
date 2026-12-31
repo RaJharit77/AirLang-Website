@@ -42,7 +42,7 @@ const quickStart = [
   {
     icon: Terminal,
     title: "Installez AirLang",
-    description: "Installez air et wind avec un script, sans Git, Rust ni clone du dépôt.",
+    description: "Installez air, wind et gust avec un script, sans Git, Rust ni clone du dépôt.",
     href: "/installation",
     label: "Voir l’installation",
   },
@@ -117,7 +117,7 @@ const requirements = [
   {
     icon: Package,
     title: "Binaires précompilés",
-    description: "air et wind installés sans Rust ni Cargo.",
+    description: "air, wind et gust installés sans Rust ni Cargo.",
   },
   {
     icon: Cpu,
@@ -368,7 +368,7 @@ export default async function Home() {
                   Installez AirLang en une commande.
                 </h2>
                 <p className="mt-4 max-w-lg leading-7 text-slate-400">
-                  Un script Linux/macOS ou PowerShell installe air et wind sans Git, Rust ni clone, puis suivez le guide pas à pas.
+                  Un script Linux/macOS ou PowerShell installe air, wind et gust sans Git, Rust ni clone, puis suivez le guide pas à pas.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                   <Link

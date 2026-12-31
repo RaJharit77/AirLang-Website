@@ -293,7 +293,7 @@ export async function getInstallationMethods(): Promise<InstallationMethod[]> {
       id: "scripts",
       title: "Installation en une commande",
       subtitle: "Recommandé · Linux, macOS et Windows",
-      description: "Télécharge air et wind sans Git, Rust ni clone. Si une commande export PATH est affichée, ajoutez-la à votre shell.",
+      description: "Télécharge air, wind et gust sans Git, Rust ni clone. Si une commande export PATH est affichée, ajoutez-la à votre shell.",
       commands: [
         find(/^curl -fsSL \S+install\.sh \| sh$/, `curl -fsSL ${RAW}/main/install.sh | sh`),
         find(/^iwr \S+install\.ps1 \| iex$/, `iwr ${RAW}/main/install.ps1 | iex`),
@@ -302,11 +302,18 @@ export async function getInstallationMethods(): Promise<InstallationMethod[]> {
       hrefLabel: "Voir les releases",
     },
     {
+      id: "gust",
+      title: "gust",
+      subtitle: "Inclus · installation multiplateforme",
+      description: "Vérifiez l’installation du SDK, épinglez une version ou mettez-la à jour explicitement.",
+      commands: ["gust doctor", "gust install vX.Y.Z", "gust update"],
+    },
+    {
       id: "wind",
       title: "wind",
-      subtitle: "Inclus · versions et mises à jour",
-      description: "Vérifiez l’installation, épinglez une version ou mettez à jour AirLang explicitement.",
-      commands: ["wind doctor", "wind install vX.Y.Z", "wind update"],
+      subtitle: "Dépendances du projet",
+      description: "Installez tous les paquets de project.air ou gérez les dépendances une par une.",
+      commands: ["wind install-deps", "wind add <paquet>", "wind remove <paquet>"],
     },
     {
       id: "archive",

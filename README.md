@@ -19,7 +19,7 @@ AirLang est un langage lisible, à typage progressif, qui se compile en C puis e
 - Design responsive pour ordinateur, tablette et mobile.
 - Démonstrations de code AirLang interactives avec copie dans le presse-papiers.
 - Historique détaillé de toutes les versions, guide et référence, mis à jour à chaque release.
-- Installation recommandée par scripts pour Linux, macOS et Windows, sans Git ni Rust, avec versions épinglables et paquets AirLang embarqués.
+- Installation recommandée par scripts pour Linux, macOS et Windows avec `gust`, sans Git ni Rust, versions épinglables et paquets AirLang embarqués via `wind`.
 - Animations au scroll avec GSAP ScrollTrigger et transitions avec Framer Motion.
 - Backgrounds adaptatifs avec grille 3D, halos et formes flottantes, désactivés en cas de `prefers-reduced-motion`.
 - Composants accessibles construits avec Shadcn UI et Base UI.
@@ -56,16 +56,16 @@ Les changements de code du site suivent, eux, le chemin CI/CD Vercel classique.
 
 ## Prérequis pour AirLang
 
-- `install.sh` (Linux/macOS) ou `install.ps1` (Windows) pour installer `air` et `wind` sans Rust, Cargo, Git ni clone du dépôt.
+- `install.sh` (Linux/macOS) ou `install.ps1` (Windows) pour installer `air`, `wind` et `gust` sans Rust, Cargo, Git ni clone du dépôt.
 - `gcc` ou `clang` pour générer et lier le binaire natif (MinGW-w64 sous Windows).
 - Git et Rust uniquement pour compiler depuis les sources.
 - Des fichiers sources au format `.air`.
 
-Commandes essentielles : `wind doctor`, `wind update`, `air run`, `air check`, `air build`, `air emit-c`, `air test`, `air fmt`, `air lint` et `air repl`.
+Commandes essentielles : `gust doctor`, `gust update`, `wind install-deps`, `air run`, `air check`, `air build`, `air emit-c`, `air test`, `air fmt`, `air lint` et `air repl`.
 
 ## Stabilité et versions
 
-Les releases stables d’AirLang n’ont pas de date d’expiration et n’imposent pas de mise à jour au 15 janvier 2027. Utilisez `wind install vX.Y.Z` pour figer une version ou `wind update` pour choisir explicitement la release suivante.
+Les releases stables d’AirLang n’ont pas de date d’expiration et n’imposent pas de mise à jour au 15 janvier 2027. Utilisez `gust install vX.Y.Z` pour figer une version ou `gust update` pour choisir explicitement la release suivante.
 
 ## Développement du site
 
