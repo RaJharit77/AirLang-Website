@@ -14,7 +14,6 @@ export const metadata: Metadata = {
 
 const methodIcons: Record<string, LucideIcon> = {
   wind: Package,
-  cargo: Package,
   scripts: Terminal,
   archive: Download,
   sources: GitBranch,
@@ -35,7 +34,7 @@ export default async function InstallationPage() {
             Installez AirLang en quelques secondes.
           </h1>
           <p className="mt-5 text-lg leading-8 text-muted-foreground">
-            Choisissez votre méthode d’installation. La compilation de vos programmes nécessite gcc ou clang, ou MinGW-w64 sous Windows.
+            Installez air et wind avec un script, sans Git, Rust ni clone du dépôt. La compilation de vos programmes nécessite gcc ou clang, ou MinGW-w64 sous Windows.
           </p>
         </div>
 

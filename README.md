@@ -19,7 +19,7 @@ AirLang est un langage lisible, à typage progressif, qui se compile en C puis e
 - Design responsive pour ordinateur, tablette et mobile.
 - Démonstrations de code AirLang interactives avec copie dans le presse-papiers.
 - Historique détaillé de toutes les versions, guide et référence, mis à jour à chaque release.
-- Installation recommandée avec `wind`, versions épinglables, archives multiplateformes et gestion native des paquets AirLang embarqués.
+- Installation recommandée par scripts pour Linux, macOS et Windows, sans Git ni Rust, avec versions épinglables et paquets AirLang embarqués.
 - Animations au scroll avec GSAP ScrollTrigger et transitions avec Framer Motion.
 - Backgrounds adaptatifs avec grille 3D, halos et formes flottantes, désactivés en cas de `prefers-reduced-motion`.
 - Composants accessibles construits avec Shadcn UI et Base UI.
@@ -56,12 +56,12 @@ Les changements de code du site suivent, eux, le chemin CI/CD Vercel classique.
 
 ## Prérequis pour AirLang
 
-- `wind install` pour installer le SDK sans Rust ni Git ; Rust et Cargo sont nécessaires uniquement pour installer `wind` lui-même ou compiler depuis les sources.
+- `install.sh` (Linux/macOS) ou `install.ps1` (Windows) pour installer `air` et `wind` sans Rust, Cargo, Git ni clone du dépôt.
 - `gcc` ou `clang` pour générer et lier le binaire natif (MinGW-w64 sous Windows).
-- Git uniquement pour cloner le dépôt source.
+- Git et Rust uniquement pour compiler depuis les sources.
 - Des fichiers sources au format `.air`.
 
-Commandes essentielles : `wind install`, `wind update`, `air run`, `air check`, `air build`, `air emit-c`, `air test`, `air fmt`, `air lint` et `air repl`.
+Commandes essentielles : `wind doctor`, `wind update`, `air run`, `air check`, `air build`, `air emit-c`, `air test`, `air fmt`, `air lint` et `air repl`.
 
 ## Stabilité et versions
 

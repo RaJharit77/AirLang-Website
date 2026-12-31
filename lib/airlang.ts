@@ -290,33 +290,23 @@ export async function getInstallationMethods(): Promise<InstallationMethod[]> {
 
   return [
     {
-      id: "wind",
-      title: "wind",
-      subtitle: "Recommandé · tous OS",
-      description: "Installe le gestionnaire AirLang avec Rust, puis installe ou épingle le SDK depuis les releases.",
+      id: "scripts",
+      title: "Installation en une commande",
+      subtitle: "Recommandé · Linux, macOS et Windows",
+      description: "Télécharge air et wind sans Git, Rust ni clone. Si une commande export PATH est affichée, ajoutez-la à votre shell.",
       commands: [
-        find(/^cargo install --git \S+ wind$/, `cargo install --git ${REPO_URL} wind`),
-        "wind install",
+        find(/^curl -fsSL \S+install\.sh \| sh$/, `curl -fsSL ${RAW}/main/install.sh | sh`),
+        find(/^iwr \S+install\.ps1 \| iex$/, `iwr ${RAW}/main/install.ps1 | iex`),
       ],
       href: `${REPO_URL}/releases/latest`,
       hrefLabel: "Voir les releases",
     },
     {
-      id: "scripts",
-      title: "Scripts d’installation",
-      subtitle: "Linux, macOS et Windows",
-      description: "Téléchargent les binaires précompilés de la dernière release et ajoutent air et wind au PATH.",
-      commands: [
-        find(/^curl -fsSL \S+install\.sh \| sh$/, `curl -fsSL ${RAW}/main/install.sh | sh`),
-        find(/^iwr \S+install\.ps1 \| iex$/, `iwr ${RAW}/main/install.ps1 | iex`),
-      ],
-    },
-    {
-      id: "cargo",
-      title: "Cargo",
-      subtitle: "Tous OS · façon Rust",
-      description: "Installe le binaire autonome avec Rust ; runtime et stdlib sont extraits au premier lancement.",
-      commands: [find(/^cargo install --git \S+ air$/, `cargo install --git ${REPO_URL} air`)],
+      id: "wind",
+      title: "wind",
+      subtitle: "Inclus · versions et mises à jour",
+      description: "Vérifiez l’installation, épinglez une version ou mettez à jour AirLang explicitement.",
+      commands: ["wind doctor", "wind install vX.Y.Z", "wind update"],
     },
     {
       id: "archive",
