@@ -15,6 +15,7 @@ import {
   Wind,
 } from "lucide-react";
 import { AmbientBackground } from "@/components/ambient-background";
+import { CopyButton } from "@/components/copy-button";
 import { DocsVersions } from "@/components/docs-versions";
 import { Faq } from "@/components/faq";
 import { Hero } from "@/components/hero";
@@ -144,6 +145,12 @@ const commands = [
   { command: "air fmt", description: "formater le code" },
   { command: "air repl", description: "explorer interactivement" },
 ];
+
+const quickInstallCommands = [
+  "cargo install --git https://github.com/RaJharit77/AirLang wind",
+  "wind install",
+  "air run examples/hello.air",
+].join("\n");
 
 export default async function Home() {
   const versions = await getVersions();
@@ -312,8 +319,9 @@ export default async function Home() {
               </div>
               <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {commands.map((command) => (
-                  <div key={command.command} className="rounded-xl bg-slate-50 dark:bg-slate-900 p-4">
+                  <div key={command.command} className="relative rounded-xl bg-slate-50 p-4 pr-12 dark:bg-slate-900">
                     <code className="font-mono text-sm font-medium text-sky-700 dark:text-sky-300">{command.command}</code>
+                    <CopyButton value={command.command} className="absolute right-2 top-2" />
                     <p className="mt-1 text-xs leading-5 text-muted-foreground">{command.description}</p>
                   </div>
                 ))}
@@ -383,7 +391,10 @@ export default async function Home() {
                 </div>
               </div>
               <div className="overflow-x-auto rounded-2xl border border-white/10 bg-black/20 p-5 font-mono text-xs leading-7 sm:text-sm">
-                <div className="mb-3 text-muted-foreground"># Installation rapide</div>
+                <div className="mb-3 flex items-center justify-between gap-3 text-muted-foreground">
+                  <span># Installation rapide</span>
+                  <CopyButton value={quickInstallCommands} className="text-slate-400 hover:bg-white/10 hover:text-white" />
+                </div>
                 <div><span className="text-sky-400">$</span> cargo install --git https://github.com/RaJharit77/AirLang wind</div>
                 <div><span className="text-sky-400">$</span> wind install</div>
                 <div><span className="text-sky-400">$</span> air run examples/hello.air</div>

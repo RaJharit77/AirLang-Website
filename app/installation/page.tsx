@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Check, Download, GitBranch, Package, Terminal, type LucideIcon } from "lucide-react";
+import { CopyButton } from "@/components/copy-button";
 import { SitePage } from "@/components/site-page";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -55,9 +56,12 @@ export default async function InstallationPage() {
                 <p className="mt-4 text-sm leading-6 text-muted-foreground">{method.description}</p>
                 <div className="mt-5 space-y-2">
                   {method.commands.map((command) => (
-                    <pre key={command} className="overflow-x-auto rounded-xl bg-slate-950 p-4 text-xs leading-6 text-slate-100">
-                      <code>{command}</code>
-                    </pre>
+                    <div key={command} className="relative">
+                      <pre className="overflow-x-auto rounded-xl bg-slate-950 p-4 pr-12 text-xs leading-6 text-slate-100">
+                        <code>{command}</code>
+                      </pre>
+                      <CopyButton value={command} className="absolute right-2 top-2 text-slate-400 hover:bg-white/10 hover:text-white" />
+                    </div>
                   ))}
                 </div>
                 {method.href && (
@@ -89,10 +93,13 @@ export default async function InstallationPage() {
               <code>{`nom = "Monde"
 output "Bonjour, {nom} !"`}</code>
             </pre>
-            <pre className="mt-3 overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm leading-6 text-slate-100">
-              <code>{`air version
+            <div className="relative mt-3">
+              <pre className="overflow-x-auto rounded-xl bg-slate-950 p-4 pr-12 text-sm leading-6 text-slate-100">
+                <code>{`air version
 air run bonjour.air`}</code>
-            </pre>
+              </pre>
+              <CopyButton value={'air version\nair run bonjour.air'} className="absolute right-2 top-2 text-slate-400 hover:bg-white/10 hover:text-white" />
+            </div>
           </div>
           <div className="flex flex-col justify-center rounded-2xl border border-border bg-card p-6">
             <h2 className="text-xl font-semibold tracking-[-0.03em] text-foreground">Prêt à continuer ?</h2>
