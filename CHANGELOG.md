@@ -14,6 +14,8 @@
 
 ### Added
 
+- Page `/lts` avec politique de compatibilité, navigation et section LTS sur l’accueil.
+- Catalogue d’exemples LTS simple, moyen, complexe et annexe, niveaux dans le playground et validation `pnpm validate:lts`.
 - Documentation de `wind`, des versions épinglables et de la politique de stabilité d’AirLang.
 - Routes dynamiques `/versions/[version]` pour toutes les versions AirLang issues du changelog, des tags et des releases GitHub.
 - Routes dynamiques `/guide/[chapter]` pour les 10 chapitres du guide pas à pas.

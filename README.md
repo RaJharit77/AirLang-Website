@@ -20,6 +20,7 @@ AirLang est un langage lisible, à typage progressif, qui se compile en C puis e
 - Démonstrations de code AirLang interactives avec copie dans le presse-papiers.
 - Historique détaillé de toutes les versions, guide et référence, mis à jour à chaque release.
 - Installation recommandée par scripts pour Linux, macOS et Windows avec `gust`, sans Git ni Rust, versions épinglables et paquets AirLang embarqués via `wind`.
+- Page [AirLang LTS](/lts) avec compatibilité 1.x et exemples simple, moyen, complexe et annexe.
 - Animations au scroll avec GSAP ScrollTrigger et transitions avec Framer Motion.
 - Backgrounds adaptatifs avec grille 3D, halos et formes flottantes, désactivés en cas de `prefers-reduced-motion`.
 - Composants accessibles construits avec Shadcn UI et Base UI.
@@ -66,6 +67,10 @@ Commandes essentielles : `gust doctor`, `gust update`, `gust fix`, `wind install
 ## Stabilité et versions
 
 Les releases stables d’AirLang n’ont pas de date d’expiration et n’imposent pas de mise à jour au 15 janvier 2027. Utilisez `gust install vX.Y.Z` pour figer une version, `gust update` pour choisir explicitement la release suivante ou `gust fix` pour réparer le SDK.
+
+## AirLang LTS
+
+La page `/lts` présente la politique de compatibilité 1.x, les versions épinglables avec `gust` et les exemples vérifiés. Le catalogue est validé avec `pnpm validate:lts`.
 
 ## Développement du site
 
