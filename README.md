@@ -61,11 +61,11 @@ Les changements de code du site suivent, eux, le chemin CI/CD Vercel classique.
 - Git et Rust uniquement pour compiler depuis les sources.
 - Des fichiers sources au format `.air`.
 
-Commandes essentielles : `gust doctor`, `gust update`, `wind install-deps`, `air run`, `air check`, `air build`, `air emit-c`, `air test`, `air fmt`, `air lint` et `air repl`.
+Commandes essentielles : `gust doctor`, `gust update`, `gust fix`, `wind install-deps --all`, `air run`, `air check`, `air build`, `air emit-c`, `air test`, `air fmt`, `air lint` et `air repl`.
 
 ## Stabilité et versions
 
-Les releases stables d’AirLang n’ont pas de date d’expiration et n’imposent pas de mise à jour au 15 janvier 2027. Utilisez `gust install vX.Y.Z` pour figer une version ou `gust update` pour choisir explicitement la release suivante.
+Les releases stables d’AirLang n’ont pas de date d’expiration et n’imposent pas de mise à jour au 15 janvier 2027. Utilisez `gust install vX.Y.Z` pour figer une version, `gust update` pour choisir explicitement la release suivante ou `gust fix` pour réparer le SDK.
 
 ## Développement du site
 
