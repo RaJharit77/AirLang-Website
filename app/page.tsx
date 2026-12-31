@@ -355,6 +355,24 @@ export default async function Home() {
             </div>
           </div>
         </section>
+        <section className="border-b border-border/70 bg-emerald-50/60 px-5 py-12 dark:bg-emerald-950/20 sm:px-8">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="max-w-2xl">
+              <Badge variant="outline" className="border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300">
+                <Check className="size-3.5" />
+                AirLang LTS
+              </Badge>
+              <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em]">Stabilité sans migration forcée.</h2>
+              <p className="mt-3 leading-7 text-muted-foreground">
+                Compatibilité 1.x, versions épinglables et exemples simple, moyen, complexe et annexe vérifiés.
+              </p>
+            </div>
+            <Link href="/lts" className={cn(buttonVariants(), "h-10 rounded-full px-5")}>
+              Découvrir LTS
+              <ArrowRight />
+            </Link>
+          </div>
+        </section>
         <section id="installation" className="scroll-mt-20 px-5 pb-20 sm:px-8 sm:pb-24">
           <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-3xl bg-slate-950 px-6 py-12 text-white sm:px-12 sm:py-16">
             <AmbientBackground forceDark />
