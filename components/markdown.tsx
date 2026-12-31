@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { isValidElement, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { CopyButton } from "@/components/copy-button";
 import { REPO_URL } from "@/lib/airlang";
 
 /** Transforme un lien relatif du dépôt en page du site, sinon en lien GitHub. */
@@ -19,6 +21,13 @@ function resolveLink(href: string, file: string, ref: string) {
   return `${REPO_URL}/blob/${ref}/${path}${url.hash}`;
 }
 
+function textContent(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(textContent).join("");
+  if (isValidElement<{ children?: ReactNode }>(node)) return textContent(node.props.children);
+  return "";
+}
+
 export function Markdown({ children, file, gitRef }: { children: string; file: string; gitRef: string }) {
   return (
     <div className="doc-prose">
@@ -33,6 +42,21 @@ export function Markdown({ children, file, gitRef }: { children: string; file: s
               <Link href={target}>{label}</Link>
             ) : (
               <a href={target} target="_blank" rel="noreferrer">{label}</a>
+            );
+          },
+          pre: ({ children }) => {
+            const value = textContent(children).replace(/\n$/, "");
+            return (
+              <div className="relative">
+                <pre style={{ margin: 0, paddingRight: "3rem" }}>{children}</pre>
+                {value && (
+                  <CopyButton
+                    value={value}
+                    label="Copier le bloc de code"
+                    className="absolute right-2 top-2 text-slate-400 hover:bg-white/10 hover:text-white"
+                  />
+                )}
+              </div>
             );
           },
           table: ({ children: rows }) => (
