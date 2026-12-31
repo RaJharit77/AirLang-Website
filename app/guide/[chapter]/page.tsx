@@ -85,7 +85,7 @@ async function ChapterDetails({ params }: { params: Promise<{ chapter: string }>
             <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-border bg-gradient-to-r from-sky-50 to-indigo-50 p-6 dark:from-sky-950/40 dark:to-indigo-950/40 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h2 className="text-lg font-semibold tracking-[-0.03em] text-foreground">Installation rapide</h2>
-                <p className="mt-1 text-sm text-muted-foreground">Script Linux/macOS ou PowerShell pour installer air, wind et gust, sans Git ni Rust.</p>
+                <p className="mt-1 text-sm text-muted-foreground">Script Linux/macOS ou PowerShell pour installer air, wind et gust, avec blast optionnel pour [optional], sans Git ni Rust.</p>
               </div>
               <Link
                 href="/installation"
