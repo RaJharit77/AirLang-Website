@@ -70,7 +70,7 @@ Les releases stables d’AirLang n’ont pas de date d’expiration et n’impos
 
 ## AirLang LTS
 
-La page `/lts` présente la politique de compatibilité 1.x, les versions épinglables avec `gust` et les exemples vérifiés. Le catalogue est validé avec `pnpm validate:lts`.
+La version **1.2.0** du site présente la politique LTS, les versions épinglables avec `gust` et les exemples vérifiés sur la page `/lts`. Le catalogue est validé avec `pnpm validate:lts`.
 
 ## Développement du site
 
