@@ -10,6 +10,7 @@ const examples = [
   {
     id: "hello",
     label: "Hello",
+    level: "Simple",
     filename: "hello.air",
     code: `name = "Monde"
 output "Bonjour, {name} !"
@@ -21,6 +22,7 @@ end`,
   {
     id: "blueprint",
     label: "Blueprint",
+    level: "Moyen",
     filename: "person.air",
     code: `blueprint Person
     name: String
@@ -36,6 +38,7 @@ person.describe()`,
   {
     id: "result",
     label: "Result",
+    level: "Moyen",
     filename: "divide.air",
     code: `fun divide(a: Float, b: Float) -> Result[Float]
     if b == 0.0
@@ -48,6 +51,18 @@ match divide(10.0, 2.0)
     Ok(value) => echo("Résultat : {value}")
     Err(message) => echo(message)
 end`,
+  },
+  {
+    id: "collections",
+    label: "Collections",
+    level: "Annexe",
+    filename: "collections.air",
+    code: `numbers = [3, 1, 2]
+numbers.append(4)
+output numbers.sort()
+
+words = ["air", "lang"]
+output words.join("-")`,
   },
 ] as const;
 
@@ -76,6 +91,7 @@ export function CodePlayground({ version }: { version: string }) {
           <span className="size-2.5 rounded-full bg-amber-400" />
           <span className="size-2.5 rounded-full bg-emerald-400" />
           <span className="ml-2 truncate font-mono text-xs text-slate-400">{active.filename}</span>
+          <span className="ml-auto rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] text-slate-300">{active.level}</span>
         </div>
         <Button
           type="button"

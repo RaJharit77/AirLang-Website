@@ -13,6 +13,7 @@ const links = [
   { href: "/#langage", label: "Langage" },
   { href: "/installation", label: "Installation" },
   { href: "/versions", label: "Versions" },
+  { href: "/lts", label: "LTS" },
   { href: "/guide", label: "Guide" },
   { href: "/reference", label: "Référence" },
   { href: "/#prerequis", label: "Prérequis" },
