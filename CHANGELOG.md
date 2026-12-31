@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## 1.2.0
+
 ### Documentation automatique
 
 - La documentation est lue directement depuis le dépôt AirLang à la dernière release (cache de 15 minutes à une heure, invalidation par `POST /api/revalidate`).
