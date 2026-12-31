@@ -24,6 +24,7 @@ const footerGroups: { title: string; icon: LucideIcon; links: FooterLink[] }[] =
     icon: Wind,
     links: [
       { href: "/versions", label: "Versions" },
+      { href: "/lts", label: "AirLang LTS" },
       { href: "/guide", label: "Guide pas à pas" },
       { href: "/reference", label: "Référence" },
       { href: "/installation", label: "Installation" },
