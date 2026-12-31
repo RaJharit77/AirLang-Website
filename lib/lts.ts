@@ -24,4 +24,47 @@ export const ltsPolicy = [
   },
 ];
 
-export const ltsExamples: LtsExample[] = [];
+export const ltsExamples: LtsExample[] = [
+  {
+    id: "hello",
+    level: "Simple",
+    title: "Bonjour, Monde",
+    description: "Affichage, interpolation et première boucle.",
+    filename: "simple/hello.air",
+    code: `import io
+
+fun main()
+    name = "Monde"
+    output "Bonjour, {name} !"
+    for i in 1..3
+        output "Itération {i}"
+    end
+end
+
+main()`,
+  },
+  {
+    id: "variables",
+    level: "Simple",
+    title: "Variables et condition",
+    description: "Types, affectation et lecture d’un if/else.",
+    filename: "simple/variables.air",
+    code: `import io
+
+fun main()
+    name: String = "AirLang"
+    count: Int = 2
+    count += 1
+    active = true
+
+    output "{name} : {count}"
+    if active
+        output "Syntaxe simple"
+    else
+        output "Syntaxe complexe"
+    end
+end
+
+main()`,
+  },
+];
