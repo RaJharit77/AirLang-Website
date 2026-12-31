@@ -7,6 +7,7 @@ import {
   Wind,
   type LucideIcon,
 } from "lucide-react";
+import { connection } from "next/server";
 import { AirLangLogo, GitHubIcon } from "@/components/brand";
 import { getWebsiteRelease } from "@/lib/github-release";
 import { getLatestLabel } from "@/lib/airlang";
@@ -59,8 +60,22 @@ const footerGroups: { title: string; icon: LucideIcon; links: FooterLink[] }[] =
   },
 ];
 
+const siteCreationYear = 2026;
+
+async function getCopyrightYears() {
+  await connection();
+  const currentYear = new Date().getFullYear();
+  return currentYear > siteCreationYear
+    ? `${siteCreationYear} - ${currentYear}`
+    : `${siteCreationYear}`;
+}
+
 export async function SiteFooter() {
-  const [websiteRelease, latest] = await Promise.all([getWebsiteRelease(), getLatestLabel()]);
+  const [websiteRelease, latest, copyrightYears] = await Promise.all([
+    getWebsiteRelease(),
+    getLatestLabel(),
+    getCopyrightYears(),
+  ]);
 
   return (
     <footer className="relative overflow-hidden border-t border-border/70 bg-card">
@@ -81,6 +96,18 @@ export async function SiteFooter() {
             </div>
             <p className="max-w-sm text-sm leading-6 text-muted-foreground">
               Simple comme respirer. Léger comme l’air.
+            </p>
+            <p className="text-sm leading-6 text-muted-foreground">
+              Créateur d’AirLang :{" "}
+              <a
+                href="https://github.com/RaJharit77"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-sky-600 dark:hover:text-sky-400"
+              >
+                RaJharit77
+                <ArrowUpRight className="size-3.5" />
+              </a>
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-xs text-muted-foreground">
@@ -131,7 +158,9 @@ export async function SiteFooter() {
           </nav>
         </div>
         <div className="mt-12 flex flex-col gap-5 border-t border-border/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-muted-foreground">© AirLang · Conçu pour la lisibilité.</p>
+          <p className="text-xs text-muted-foreground">
+            © {copyrightYears} AirLang · Conçu pour la lisibilité.
+          </p>
           <div className="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
             <a
               href="https://github.com/RaJharit77/AirLang"
