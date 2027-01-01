@@ -243,6 +243,7 @@ const mainDocs: ReferenceDoc[] = [
 const optionalDocs: ReferenceDoc[] = [
   { slug: "stability", title: "Stabilité", summary: "La politique de stabilité du langage.", file: "docs/stability.md" },
   { slug: "dependencies", title: "Dépendances", summary: "Inventaire des dépendances et limites.", file: "docs/dependencies.md" },
+  { slug: "cpp-feasibility", title: "Compatibilité C++", summary: "Pourquoi la chaîne de compilation reste en C11.", file: "docs/cpp-feasibility.md" },
 ];
 
 export async function getReferenceDocs(): Promise<ReferenceDoc[]> {
