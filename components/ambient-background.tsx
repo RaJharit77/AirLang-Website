@@ -22,9 +22,9 @@ export function AmbientBackground({ forceDark = false, fixed = false }: { forceD
         fill="none"
         preserveAspectRatio="none"
       >
-        <path d="M-80 180C150 20 300 290 560 130S950 40 1280 190" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
-        <path d="M-100 300C180 100 390 390 690 210S1040 130 1300 280" stroke="#2DD4BF" strokeWidth="1.5" strokeLinecap="round" opacity="0.65" />
-        <path d="M-60 390C240 230 420 470 760 310S1100 250 1260 350" stroke="#E11D48" strokeWidth="1.5" strokeLinecap="round" opacity="0.45" />
+        <path d="M-80 180C150 20 300 290 560 130S950 40 1280 190" className="air-flow-line" stroke="#38BDF8" strokeWidth="2" strokeLinecap="round" />
+        <path d="M-100 300C180 100 390 390 690 210S1040 130 1300 280" className="air-flow-line" stroke="#2DD4BF" strokeWidth="1.5" strokeLinecap="round" opacity="0.65" />
+        <path d="M-60 390C240 230 420 470 760 310S1100 250 1260 350" className="air-flow-line" stroke="#E11D48" strokeWidth="1.5" strokeLinecap="round" opacity="0.45" />
       </svg>
       <div className="animate-air-float absolute right-[12%] top-[16%] size-20 rotate-12 rounded-2xl border border-white/60 bg-white/30 shadow-xl backdrop-blur-md dark:border-white/10 dark:bg-white/5" />
       <div className="animate-air-float-delayed absolute bottom-[16%] left-[8%] size-12 -rotate-12 rounded-full border border-sky-200/70 bg-sky-100/40 backdrop-blur-sm dark:border-sky-400/20 dark:bg-sky-400/5" />

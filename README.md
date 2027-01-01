@@ -22,6 +22,7 @@ AirLang est un langage lisible, à typage progressif, qui se compile en C puis e
 - Installation recommandée par scripts pour Linux, macOS et Windows avec `gust`, sans Git ni Rust, versions épinglables, paquets AirLang embarqués via `wind` et dépendances optionnelles via `blast`.
 - Page [AirLang LTS](/lts) avec compatibilité 1.x et exemples simple, moyen, complexe et annexe.
 - Animations au scroll avec GSAP ScrollTrigger et transitions avec Framer Motion.
+- Transitions de page, apparition des cartes et lignes de fond animées sur toutes les pages, désactivées avec `prefers-reduced-motion`.
 - Backgrounds adaptatifs avec grille 3D, halos et formes flottantes, désactivés en cas de `prefers-reduced-motion`.
 - Composants accessibles construits avec Shadcn UI et Base UI.
 - Navigation mobile, FAQ, prérequis et commandes CLI réunis sur une page.
