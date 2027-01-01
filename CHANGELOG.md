@@ -16,6 +16,7 @@
 
 ### Added
 
+- Transitions de page, animations des cartes et fond SVG animé sur tout le site, avec respect de `prefers-reduced-motion`.
 - Page `/lts` avec politique de compatibilité, navigation et section LTS sur l’accueil.
 - Catalogue d’exemples LTS simple, moyen, complexe et annexe, niveaux dans le playground et validation `pnpm validate:lts`.
 - Documentation de `wind`, des versions épinglables et de la politique de stabilité d’AirLang.

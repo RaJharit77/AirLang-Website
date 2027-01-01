@@ -17,7 +17,7 @@ export default async function ReferencePage() {
         <p className="mt-5 text-lg text-muted-foreground">Spécification et bibliothèque standard, à jour avec {ref}.</p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {docs.map((doc) => (
-            <Link key={doc.slug} href={`/reference/${doc.slug}`} className="rounded-2xl border border-border bg-card p-6 hover:shadow-lg">
+            <Link key={doc.slug} href={`/reference/${doc.slug}`} className="air-card-link rounded-2xl border border-border bg-card p-6 hover:shadow-lg">
               <h2 className="text-lg font-semibold text-foreground">{doc.title}</h2>
               <p className="mt-2 text-sm text-muted-foreground">{doc.summary}</p>
             </Link>

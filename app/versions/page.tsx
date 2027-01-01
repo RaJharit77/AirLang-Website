@@ -41,7 +41,7 @@ export default async function VersionsPage() {
             <h2 className="mt-14 text-2xl font-semibold tracking-[-0.03em] text-foreground">Série {major}.x</h2>
             <ol className="mt-6 space-y-6 border-l border-border pl-6">
               {versions.filter((version) => version.label.startsWith(`${major}.`)).map((version) => (
-                <li key={version.id} className="relative rounded-2xl border border-border bg-card p-6">
+                <li key={version.id} className="air-card-item relative rounded-2xl border border-border bg-card p-6">
                   <span aria-hidden="true" className="absolute top-7 -left-[29px] size-2.5 rounded-full bg-sky-500" />
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <h3 className="font-mono text-lg font-semibold text-foreground">{version.label}</h3>
