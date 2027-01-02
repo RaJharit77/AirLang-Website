@@ -8,6 +8,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { connection } from "next/server";
+import Image from "next/image";
 import { AirLangLogo, GitHubIcon } from "@/components/brand";
 import { getWebsiteRelease } from "@/lib/github-release";
 import { getLatestLabel } from "@/lib/airlang";
@@ -98,18 +99,29 @@ export async function SiteFooter() {
             <p className="max-w-sm text-sm leading-6 text-muted-foreground">
               Simple comme respirer. Léger comme l’air.
             </p>
-            <p className="text-sm leading-6 text-muted-foreground">
-              Créateur d’AirLang :{" "}
-              <a
-                href="https://github.com/RaJharit77"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-foreground transition-colors hover:text-sky-600 dark:hover:text-sky-400"
-              >
-                RaJharit77
-                <ArrowUpRight className="size-3.5" />
-              </a>
-            </p>
+            <a
+              href="https://github.com/RaJharit77"
+              target="_blank"
+              rel="noreferrer"
+              className="group flex max-w-sm items-center gap-3 rounded-xl border border-border bg-background/60 p-3 transition-colors hover:border-sky-500/50 hover:bg-background"
+            >
+              <Image
+                src="https://github.com/RaJharit77.png"
+                alt="Photo de profil GitHub de RaJharit77"
+                width={48}
+                height={48}
+                className="size-12 rounded-full"
+                unoptimized
+              />
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  Créateur d’AirLang
+                </span>
+                <span className="mt-1 block text-sm font-semibold text-foreground">RaJharit77</span>
+                <span className="mt-0.5 block text-xs text-muted-foreground">Voir le profil GitHub</span>
+              </span>
+              <ArrowUpRight className="size-4 text-muted-foreground transition-colors group-hover:text-sky-600 dark:group-hover:text-sky-400" />
+            </a>
             <div className="flex flex-wrap items-center gap-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 px-3 py-1 text-xs text-muted-foreground">
                 <span className="size-2 rounded-full bg-emerald-500" />
